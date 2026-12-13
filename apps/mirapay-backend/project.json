@@ -23,7 +23,7 @@
       "executor": "@nx/js:prune-lockfile",
       "outputs": [
         "{workspaceRoot}/dist/apps/mirapay-backend/package.json",
-        "{workspaceRoot}/dist/apps/mirapay-backend/package-lock.json"
+        "{workspaceRoot}/dist/apps/mirapay-backend/pnpm-lock.yaml"
       ],
       "options": {
         "buildTarget": "build"
@@ -65,7 +65,7 @@
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx vitest run --root apps/mirapay-backend"
+        "command": "pnpm exec vitest run --root apps/mirapay-backend"
       }
     }
   },

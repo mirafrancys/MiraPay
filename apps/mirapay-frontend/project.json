@@ -68,7 +68,7 @@
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx vitest run --config apps/mirapay-frontend/vitest.config.mts"
+        "command": "pnpm exec vitest run --config apps/mirapay-frontend/vitest.config.mts"
       }
     },
     "serve-static": {

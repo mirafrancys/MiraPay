@@ -5,8 +5,8 @@
       "type": "node",
       "request": "launch",
       "name": "Debug mirapay-backend with Nx",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["nx", "serve", "mirapay-backend"],
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "nx", "serve", "mirapay-backend"],
       "env": {
         "NODE_OPTIONS": "--inspect=9229"
       },

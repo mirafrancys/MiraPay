@@ -24,7 +24,7 @@ export default defineConfig({
   },
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'npx nx run mirapay-frontend:serve',
+    command: 'pnpm exec nx run mirapay-frontend:serve',
     url: 'http://localhost:4231',
     reuseExistingServer: true,
     cwd: workspaceRoot,
