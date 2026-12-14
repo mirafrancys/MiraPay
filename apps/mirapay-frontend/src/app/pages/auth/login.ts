@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -23,6 +23,7 @@ export class LoginComponent {
 
   private authGateway = inject(AuthGateway);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   async onSubmit() {
     this.isLoading = true;
@@ -39,6 +40,7 @@ export class LoginComponent {
       }
     } finally {
       this.isLoading = false;
+      this.cdr.markForCheck();
     }
   }
 }
