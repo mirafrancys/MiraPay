@@ -53,6 +53,61 @@ export class AuthController {
     const roles = await prisma.role.findMany();
     res.json(roles);
   }
+
+  /**
+   * Resets an active user's password by email and records the change timestamp.
+   */
+  async resetPassword(req: Request, res: Response) {
+    const email = typeof req.body?.email === 'string' ? req.body.email.trim() : '';
+    const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email) || newPassword.length < 6) {
+      return res.status(400).json({
+        error: 'Courriel et nouveau mot de passe (min. 6 caractères) requis',
+      });
+    }
+
+    const user = await prisma.user.findFirst({
+      where: {
+        email: {
+          equals: email,
+          mode: 'insensitive',
+        },
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({ error: 'Aucun compte trouvé avec ce courriel' });
+    }
+
+    if (!user.isActive) {
+      return res.status(403).json({
+        error: 'Ce compte est désactivé. Veuillez contacter un administrateur.',
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    const historyEntry = await prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: user.id },
+        data: { password: hashedPassword },
+      });
+
+      return tx.passwordChangeHistory.create({
+        data: {
+          userId: user.id,
+          reason: 'FORGOT_PASSWORD',
+        },
+      });
+    });
+
+    return res.json({
+      message: 'Mot de passe réinitialisé avec succès',
+      changedAt: historyEntry.changedAt,
+    });
+  }
 }
 
 export const authController = new AuthController();

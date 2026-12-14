@@ -37,11 +37,22 @@ model User {
   roleId String?
   role   Role?   @relation(fields: [roleId], references: [id])
 
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-  transactions Transaction[]
-  timeEntries  TimeEntry[]
-  taskNotes    TaskNote[]
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+  transactions          Transaction[]
+  timeEntries           TimeEntry[]
+  taskNotes             TaskNote[]
+  passwordChangeHistory PasswordChangeHistory[]
+}
+
+model PasswordChangeHistory {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  changedAt DateTime @default(now())
+  reason    String?
+
+  @@index([userId])
 }
 
 model Client {

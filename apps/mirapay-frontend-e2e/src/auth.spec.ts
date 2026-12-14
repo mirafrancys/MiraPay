@@ -174,4 +174,84 @@ test.describe('Authentication - Login & Register', () => {
       await expect(page).toHaveURL(/\/login$/);
     });
   });
+
+  test.describe('Forgot Password', () => {
+    test('navigates from /login to /forgot-password and validates required fields', async ({ page }) => {
+      await page.goto('/login');
+      await page.locator('.auth-footer a[href="/forgot-password"]').click();
+      await expect(page).toHaveURL(/\/forgot-password$/);
+
+      const submitBtn = page.locator('button[type="submit"]');
+      await expect(submitBtn).toBeDisabled();
+
+      await page.fill('#email', 'alice@mirapay.local');
+      await page.fill('#newPassword', '123');
+      await expect(submitBtn).toBeDisabled();
+
+      await page.fill('#newPassword', 'NewPassword123!');
+      await expect(submitBtn).toBeEnabled();
+    });
+
+    test('shows error message for unknown email (404) or disabled account (403)', async ({ page }) => {
+      await page.route('**/api/auth/reset-password', async (route) => {
+        const payload = route.request().postDataJSON();
+        if (payload.email === 'disabled@mirapay.local') {
+          await route.fulfill({
+            status: 403,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Ce compte est désactivé. Veuillez contacter un administrateur.' }),
+          });
+          return;
+        }
+        await route.fulfill({
+          status: 404,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'Aucun compte trouvé avec ce courriel' }),
+        });
+      });
+
+      await page.goto('/forgot-password');
+      await page.fill('#email', 'unknown@mirapay.local');
+      await page.fill('#newPassword', 'NewPassword123!');
+      await page.locator('button[type="submit"]').click();
+
+      const errorBox = page.locator('.auth-error');
+      await expect(errorBox).toBeVisible();
+      await expect(errorBox).toContainText('Aucun compte trouvé avec ce courriel');
+
+      await page.fill('#email', 'disabled@mirapay.local');
+      await page.locator('button[type="submit"]').click();
+      await expect(errorBox).toContainText('Ce compte est désactivé');
+    });
+
+    test('resets password successfully and allows navigating back to /login', async ({ page }) => {
+      await page.route('**/api/auth/reset-password', async (route) => {
+        const payload = route.request().postDataJSON();
+        expect(payload).toEqual({
+          email: 'alice@mirapay.local',
+          newPassword: 'NewPassword123!',
+        });
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            message: 'Mot de passe réinitialisé avec succès',
+            changedAt: '2026-12-13T20:20:00.000Z',
+          }),
+        });
+      });
+
+      await page.goto('/forgot-password');
+      await page.fill('#email', 'alice@mirapay.local');
+      await page.fill('#newPassword', 'NewPassword123!');
+      await page.locator('button[type="submit"]').click();
+
+      const successBox = page.locator('.auth-success');
+      await expect(successBox).toBeVisible();
+      await expect(page.locator('form.auth-form')).toHaveCount(0);
+
+      await page.locator('.auth-footer a[href="/login"]').click();
+      await expect(page).toHaveURL(/\/login$/);
+    });
+  });
 });

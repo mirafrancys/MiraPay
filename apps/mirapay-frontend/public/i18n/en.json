@@ -66,7 +66,14 @@
     "REGISTER_BTN": "Sign Up",
     "ALREADY_ACCOUNT": "Already have an account?",
     "LOGIN_HERE": "Log in here",
-    "GO_TO_LOGIN": "Go to login page"
+    "GO_TO_LOGIN": "Go to login page",
+    "FORGOT_PASSWORD_LINK": "Forgot password?",
+    "FORGOT_PASSWORD_TITLE": "Reset Password",
+    "FORGOT_PASSWORD_SUBTITLE": "Enter your email and a new password to reuse your existing account.",
+    "NEW_PASSWORD": "New Password",
+    "RESETTING": "Resetting...",
+    "RESET_BTN": "Reset Password",
+    "RESET_SUCCESS": "Password reset successfully! You can now log in."
   },
   "CLIENTS": {
     "CREATE_BTN": "Create Client",

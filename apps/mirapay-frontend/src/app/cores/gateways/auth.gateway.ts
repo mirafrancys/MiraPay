@@ -34,6 +34,20 @@ export class AuthGateway {
     );
   }
 
+  resetPassword(email: string, newPassword: string): Observable<{ message: string; changedAt: string }> {
+    return this.http
+      .post<{ message: string; changedAt: string }>(`${this.apiUrl}/auth/reset-password`, {
+        email,
+        newPassword,
+      })
+      .pipe(
+        catchError(err => {
+          const errMsg = err.error?.error || 'Erreur lors de la réinitialisation';
+          return throwError(() => new Error(errMsg));
+        })
+      );
+  }
+
   getRoles(): Observable<IRole[]> {
     return this.http.get<IRole[]>(`${this.apiUrl}/auth/roles`).pipe(
       catchError(() => of([]))

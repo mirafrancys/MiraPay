@@ -146,6 +146,13 @@ exports.Prisma.UserScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.PasswordChangeHistoryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  changedAt: 'changedAt',
+  reason: 'reason'
+};
+
 exports.Prisma.ClientScalarFieldEnum = {
   id: 'id',
   typeClient: 'typeClient',
@@ -378,6 +385,7 @@ exports.Prisma.JsonNullValueFilter = {
 exports.Prisma.ModelName = {
   Role: 'Role',
   User: 'User',
+  PasswordChangeHistory: 'PasswordChangeHistory',
   Client: 'Client',
   Project: 'Project',
   Task: 'Task',

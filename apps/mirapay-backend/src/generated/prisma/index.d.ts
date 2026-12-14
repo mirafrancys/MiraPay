@@ -24,6 +24,11 @@ export type Role = $Result.DefaultSelection<Prisma.$RolePayload>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model PasswordChangeHistory
+ * 
+ */
+export type PasswordChangeHistory = $Result.DefaultSelection<Prisma.$PasswordChangeHistoryPayload>
+/**
  * Model Client
  * 
  */
@@ -229,6 +234,16 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.passwordChangeHistory`: Exposes CRUD operations for the **PasswordChangeHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PasswordChangeHistories
+    * const passwordChangeHistories = await prisma.passwordChangeHistory.findMany()
+    * ```
+    */
+  get passwordChangeHistory(): Prisma.PasswordChangeHistoryDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.client`: Exposes CRUD operations for the **Client** model.
@@ -795,6 +810,7 @@ export namespace Prisma {
   export const ModelName: {
     Role: 'Role',
     User: 'User',
+    PasswordChangeHistory: 'PasswordChangeHistory',
     Client: 'Client',
     Project: 'Project',
     Task: 'Task',
@@ -823,7 +839,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "role" | "user" | "client" | "project" | "task" | "taskNote" | "timeEntry" | "invoice" | "invoiceLine" | "transaction" | "bankHour" | "contact" | "soumission" | "soumissionLine" | "contrat"
+      modelProps: "role" | "user" | "passwordChangeHistory" | "client" | "project" | "task" | "taskNote" | "timeEntry" | "invoice" | "invoiceLine" | "transaction" | "bankHour" | "contact" | "soumission" | "soumissionLine" | "contrat"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -972,6 +988,80 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      PasswordChangeHistory: {
+        payload: Prisma.$PasswordChangeHistoryPayload<ExtArgs>
+        fields: Prisma.PasswordChangeHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PasswordChangeHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PasswordChangeHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.PasswordChangeHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PasswordChangeHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.PasswordChangeHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.PasswordChangeHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.PasswordChangeHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PasswordChangeHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.PasswordChangeHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>
+          }
+          update: {
+            args: Prisma.PasswordChangeHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.PasswordChangeHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PasswordChangeHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PasswordChangeHistoryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>[]
+          }
+          upsert: {
+            args: Prisma.PasswordChangeHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PasswordChangeHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.PasswordChangeHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePasswordChangeHistory>
+          }
+          groupBy: {
+            args: Prisma.PasswordChangeHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PasswordChangeHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PasswordChangeHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<PasswordChangeHistoryCountAggregateOutputType> | number
           }
         }
       }
@@ -2047,6 +2137,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     role?: RoleOmit
     user?: UserOmit
+    passwordChangeHistory?: PasswordChangeHistoryOmit
     client?: ClientOmit
     project?: ProjectOmit
     task?: TaskOmit
@@ -2174,12 +2265,14 @@ export namespace Prisma {
     transactions: number
     timeEntries: number
     taskNotes: number
+    passwordChangeHistory: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
     timeEntries?: boolean | UserCountOutputTypeCountTimeEntriesArgs
     taskNotes?: boolean | UserCountOutputTypeCountTaskNotesArgs
+    passwordChangeHistory?: boolean | UserCountOutputTypeCountPasswordChangeHistoryArgs
   }
 
   // Custom InputTypes
@@ -2212,6 +2305,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountTaskNotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TaskNoteWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPasswordChangeHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PasswordChangeHistoryWhereInput
   }
 
 
@@ -3951,6 +4051,7 @@ export namespace Prisma {
     transactions?: boolean | User$transactionsArgs<ExtArgs>
     timeEntries?: boolean | User$timeEntriesArgs<ExtArgs>
     taskNotes?: boolean | User$taskNotesArgs<ExtArgs>
+    passwordChangeHistory?: boolean | User$passwordChangeHistoryArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -4016,6 +4117,7 @@ export namespace Prisma {
     transactions?: boolean | User$transactionsArgs<ExtArgs>
     timeEntries?: boolean | User$timeEntriesArgs<ExtArgs>
     taskNotes?: boolean | User$taskNotesArgs<ExtArgs>
+    passwordChangeHistory?: boolean | User$passwordChangeHistoryArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4032,6 +4134,7 @@ export namespace Prisma {
       transactions: Prisma.$TransactionPayload<ExtArgs>[]
       timeEntries: Prisma.$TimeEntryPayload<ExtArgs>[]
       taskNotes: Prisma.$TaskNotePayload<ExtArgs>[]
+      passwordChangeHistory: Prisma.$PasswordChangeHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4447,6 +4550,7 @@ export namespace Prisma {
     transactions<T extends User$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     timeEntries<T extends User$timeEntriesArgs<ExtArgs> = {}>(args?: Subset<T, User$timeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     taskNotes<T extends User$taskNotesArgs<ExtArgs> = {}>(args?: Subset<T, User$taskNotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    passwordChangeHistory<T extends User$passwordChangeHistoryArgs<ExtArgs> = {}>(args?: Subset<T, User$passwordChangeHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4983,6 +5087,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.passwordChangeHistory
+   */
+  export type User$passwordChangeHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    where?: PasswordChangeHistoryWhereInput
+    orderBy?: PasswordChangeHistoryOrderByWithRelationInput | PasswordChangeHistoryOrderByWithRelationInput[]
+    cursor?: PasswordChangeHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PasswordChangeHistoryScalarFieldEnum | PasswordChangeHistoryScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4998,6 +5126,1056 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PasswordChangeHistory
+   */
+
+  export type AggregatePasswordChangeHistory = {
+    _count: PasswordChangeHistoryCountAggregateOutputType | null
+    _min: PasswordChangeHistoryMinAggregateOutputType | null
+    _max: PasswordChangeHistoryMaxAggregateOutputType | null
+  }
+
+  export type PasswordChangeHistoryMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    changedAt: Date | null
+    reason: string | null
+  }
+
+  export type PasswordChangeHistoryMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    changedAt: Date | null
+    reason: string | null
+  }
+
+  export type PasswordChangeHistoryCountAggregateOutputType = {
+    id: number
+    userId: number
+    changedAt: number
+    reason: number
+    _all: number
+  }
+
+
+  export type PasswordChangeHistoryMinAggregateInputType = {
+    id?: true
+    userId?: true
+    changedAt?: true
+    reason?: true
+  }
+
+  export type PasswordChangeHistoryMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    changedAt?: true
+    reason?: true
+  }
+
+  export type PasswordChangeHistoryCountAggregateInputType = {
+    id?: true
+    userId?: true
+    changedAt?: true
+    reason?: true
+    _all?: true
+  }
+
+  export type PasswordChangeHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PasswordChangeHistory to aggregate.
+     */
+    where?: PasswordChangeHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PasswordChangeHistories to fetch.
+     */
+    orderBy?: PasswordChangeHistoryOrderByWithRelationInput | PasswordChangeHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PasswordChangeHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PasswordChangeHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PasswordChangeHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PasswordChangeHistories
+    **/
+    _count?: true | PasswordChangeHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PasswordChangeHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PasswordChangeHistoryMaxAggregateInputType
+  }
+
+  export type GetPasswordChangeHistoryAggregateType<T extends PasswordChangeHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregatePasswordChangeHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePasswordChangeHistory[P]>
+      : GetScalarType<T[P], AggregatePasswordChangeHistory[P]>
+  }
+
+
+
+
+  export type PasswordChangeHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PasswordChangeHistoryWhereInput
+    orderBy?: PasswordChangeHistoryOrderByWithAggregationInput | PasswordChangeHistoryOrderByWithAggregationInput[]
+    by: PasswordChangeHistoryScalarFieldEnum[] | PasswordChangeHistoryScalarFieldEnum
+    having?: PasswordChangeHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PasswordChangeHistoryCountAggregateInputType | true
+    _min?: PasswordChangeHistoryMinAggregateInputType
+    _max?: PasswordChangeHistoryMaxAggregateInputType
+  }
+
+  export type PasswordChangeHistoryGroupByOutputType = {
+    id: string
+    userId: string
+    changedAt: Date
+    reason: string | null
+    _count: PasswordChangeHistoryCountAggregateOutputType | null
+    _min: PasswordChangeHistoryMinAggregateOutputType | null
+    _max: PasswordChangeHistoryMaxAggregateOutputType | null
+  }
+
+  type GetPasswordChangeHistoryGroupByPayload<T extends PasswordChangeHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PasswordChangeHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PasswordChangeHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PasswordChangeHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], PasswordChangeHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PasswordChangeHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    changedAt?: boolean
+    reason?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["passwordChangeHistory"]>
+
+  export type PasswordChangeHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    changedAt?: boolean
+    reason?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["passwordChangeHistory"]>
+
+  export type PasswordChangeHistorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    changedAt?: boolean
+    reason?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["passwordChangeHistory"]>
+
+  export type PasswordChangeHistorySelectScalar = {
+    id?: boolean
+    userId?: boolean
+    changedAt?: boolean
+    reason?: boolean
+  }
+
+  export type PasswordChangeHistoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "changedAt" | "reason", ExtArgs["result"]["passwordChangeHistory"]>
+  export type PasswordChangeHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PasswordChangeHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type PasswordChangeHistoryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $PasswordChangeHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PasswordChangeHistory"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      changedAt: Date
+      reason: string | null
+    }, ExtArgs["result"]["passwordChangeHistory"]>
+    composites: {}
+  }
+
+  type PasswordChangeHistoryGetPayload<S extends boolean | null | undefined | PasswordChangeHistoryDefaultArgs> = $Result.GetResult<Prisma.$PasswordChangeHistoryPayload, S>
+
+  type PasswordChangeHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PasswordChangeHistoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PasswordChangeHistoryCountAggregateInputType | true
+    }
+
+  export interface PasswordChangeHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PasswordChangeHistory'], meta: { name: 'PasswordChangeHistory' } }
+    /**
+     * Find zero or one PasswordChangeHistory that matches the filter.
+     * @param {PasswordChangeHistoryFindUniqueArgs} args - Arguments to find a PasswordChangeHistory
+     * @example
+     * // Get one PasswordChangeHistory
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PasswordChangeHistoryFindUniqueArgs>(args: SelectSubset<T, PasswordChangeHistoryFindUniqueArgs<ExtArgs>>): Prisma__PasswordChangeHistoryClient<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PasswordChangeHistory that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PasswordChangeHistoryFindUniqueOrThrowArgs} args - Arguments to find a PasswordChangeHistory
+     * @example
+     * // Get one PasswordChangeHistory
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PasswordChangeHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, PasswordChangeHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PasswordChangeHistoryClient<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PasswordChangeHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PasswordChangeHistoryFindFirstArgs} args - Arguments to find a PasswordChangeHistory
+     * @example
+     * // Get one PasswordChangeHistory
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PasswordChangeHistoryFindFirstArgs>(args?: SelectSubset<T, PasswordChangeHistoryFindFirstArgs<ExtArgs>>): Prisma__PasswordChangeHistoryClient<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PasswordChangeHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PasswordChangeHistoryFindFirstOrThrowArgs} args - Arguments to find a PasswordChangeHistory
+     * @example
+     * // Get one PasswordChangeHistory
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PasswordChangeHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, PasswordChangeHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__PasswordChangeHistoryClient<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PasswordChangeHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PasswordChangeHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PasswordChangeHistories
+     * const passwordChangeHistories = await prisma.passwordChangeHistory.findMany()
+     * 
+     * // Get first 10 PasswordChangeHistories
+     * const passwordChangeHistories = await prisma.passwordChangeHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const passwordChangeHistoryWithIdOnly = await prisma.passwordChangeHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PasswordChangeHistoryFindManyArgs>(args?: SelectSubset<T, PasswordChangeHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PasswordChangeHistory.
+     * @param {PasswordChangeHistoryCreateArgs} args - Arguments to create a PasswordChangeHistory.
+     * @example
+     * // Create one PasswordChangeHistory
+     * const PasswordChangeHistory = await prisma.passwordChangeHistory.create({
+     *   data: {
+     *     // ... data to create a PasswordChangeHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends PasswordChangeHistoryCreateArgs>(args: SelectSubset<T, PasswordChangeHistoryCreateArgs<ExtArgs>>): Prisma__PasswordChangeHistoryClient<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PasswordChangeHistories.
+     * @param {PasswordChangeHistoryCreateManyArgs} args - Arguments to create many PasswordChangeHistories.
+     * @example
+     * // Create many PasswordChangeHistories
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PasswordChangeHistoryCreateManyArgs>(args?: SelectSubset<T, PasswordChangeHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PasswordChangeHistories and returns the data saved in the database.
+     * @param {PasswordChangeHistoryCreateManyAndReturnArgs} args - Arguments to create many PasswordChangeHistories.
+     * @example
+     * // Create many PasswordChangeHistories
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PasswordChangeHistories and only return the `id`
+     * const passwordChangeHistoryWithIdOnly = await prisma.passwordChangeHistory.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PasswordChangeHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, PasswordChangeHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PasswordChangeHistory.
+     * @param {PasswordChangeHistoryDeleteArgs} args - Arguments to delete one PasswordChangeHistory.
+     * @example
+     * // Delete one PasswordChangeHistory
+     * const PasswordChangeHistory = await prisma.passwordChangeHistory.delete({
+     *   where: {
+     *     // ... filter to delete one PasswordChangeHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PasswordChangeHistoryDeleteArgs>(args: SelectSubset<T, PasswordChangeHistoryDeleteArgs<ExtArgs>>): Prisma__PasswordChangeHistoryClient<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PasswordChangeHistory.
+     * @param {PasswordChangeHistoryUpdateArgs} args - Arguments to update one PasswordChangeHistory.
+     * @example
+     * // Update one PasswordChangeHistory
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PasswordChangeHistoryUpdateArgs>(args: SelectSubset<T, PasswordChangeHistoryUpdateArgs<ExtArgs>>): Prisma__PasswordChangeHistoryClient<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PasswordChangeHistories.
+     * @param {PasswordChangeHistoryDeleteManyArgs} args - Arguments to filter PasswordChangeHistories to delete.
+     * @example
+     * // Delete a few PasswordChangeHistories
+     * const { count } = await prisma.passwordChangeHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PasswordChangeHistoryDeleteManyArgs>(args?: SelectSubset<T, PasswordChangeHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PasswordChangeHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PasswordChangeHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PasswordChangeHistories
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PasswordChangeHistoryUpdateManyArgs>(args: SelectSubset<T, PasswordChangeHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PasswordChangeHistories and returns the data updated in the database.
+     * @param {PasswordChangeHistoryUpdateManyAndReturnArgs} args - Arguments to update many PasswordChangeHistories.
+     * @example
+     * // Update many PasswordChangeHistories
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PasswordChangeHistories and only return the `id`
+     * const passwordChangeHistoryWithIdOnly = await prisma.passwordChangeHistory.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PasswordChangeHistoryUpdateManyAndReturnArgs>(args: SelectSubset<T, PasswordChangeHistoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PasswordChangeHistory.
+     * @param {PasswordChangeHistoryUpsertArgs} args - Arguments to update or create a PasswordChangeHistory.
+     * @example
+     * // Update or create a PasswordChangeHistory
+     * const passwordChangeHistory = await prisma.passwordChangeHistory.upsert({
+     *   create: {
+     *     // ... data to create a PasswordChangeHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PasswordChangeHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PasswordChangeHistoryUpsertArgs>(args: SelectSubset<T, PasswordChangeHistoryUpsertArgs<ExtArgs>>): Prisma__PasswordChangeHistoryClient<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PasswordChangeHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PasswordChangeHistoryCountArgs} args - Arguments to filter PasswordChangeHistories to count.
+     * @example
+     * // Count the number of PasswordChangeHistories
+     * const count = await prisma.passwordChangeHistory.count({
+     *   where: {
+     *     // ... the filter for the PasswordChangeHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends PasswordChangeHistoryCountArgs>(
+      args?: Subset<T, PasswordChangeHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PasswordChangeHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PasswordChangeHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PasswordChangeHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PasswordChangeHistoryAggregateArgs>(args: Subset<T, PasswordChangeHistoryAggregateArgs>): Prisma.PrismaPromise<GetPasswordChangeHistoryAggregateType<T>>
+
+    /**
+     * Group by PasswordChangeHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PasswordChangeHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PasswordChangeHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PasswordChangeHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: PasswordChangeHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PasswordChangeHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPasswordChangeHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PasswordChangeHistory model
+   */
+  readonly fields: PasswordChangeHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PasswordChangeHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PasswordChangeHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PasswordChangeHistory model
+   */
+  interface PasswordChangeHistoryFieldRefs {
+    readonly id: FieldRef<"PasswordChangeHistory", 'String'>
+    readonly userId: FieldRef<"PasswordChangeHistory", 'String'>
+    readonly changedAt: FieldRef<"PasswordChangeHistory", 'DateTime'>
+    readonly reason: FieldRef<"PasswordChangeHistory", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PasswordChangeHistory findUnique
+   */
+  export type PasswordChangeHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PasswordChangeHistory to fetch.
+     */
+    where: PasswordChangeHistoryWhereUniqueInput
+  }
+
+  /**
+   * PasswordChangeHistory findUniqueOrThrow
+   */
+  export type PasswordChangeHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PasswordChangeHistory to fetch.
+     */
+    where: PasswordChangeHistoryWhereUniqueInput
+  }
+
+  /**
+   * PasswordChangeHistory findFirst
+   */
+  export type PasswordChangeHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PasswordChangeHistory to fetch.
+     */
+    where?: PasswordChangeHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PasswordChangeHistories to fetch.
+     */
+    orderBy?: PasswordChangeHistoryOrderByWithRelationInput | PasswordChangeHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PasswordChangeHistories.
+     */
+    cursor?: PasswordChangeHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PasswordChangeHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PasswordChangeHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PasswordChangeHistories.
+     */
+    distinct?: PasswordChangeHistoryScalarFieldEnum | PasswordChangeHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * PasswordChangeHistory findFirstOrThrow
+   */
+  export type PasswordChangeHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PasswordChangeHistory to fetch.
+     */
+    where?: PasswordChangeHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PasswordChangeHistories to fetch.
+     */
+    orderBy?: PasswordChangeHistoryOrderByWithRelationInput | PasswordChangeHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PasswordChangeHistories.
+     */
+    cursor?: PasswordChangeHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PasswordChangeHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PasswordChangeHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PasswordChangeHistories.
+     */
+    distinct?: PasswordChangeHistoryScalarFieldEnum | PasswordChangeHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * PasswordChangeHistory findMany
+   */
+  export type PasswordChangeHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PasswordChangeHistories to fetch.
+     */
+    where?: PasswordChangeHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PasswordChangeHistories to fetch.
+     */
+    orderBy?: PasswordChangeHistoryOrderByWithRelationInput | PasswordChangeHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PasswordChangeHistories.
+     */
+    cursor?: PasswordChangeHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PasswordChangeHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PasswordChangeHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PasswordChangeHistories.
+     */
+    distinct?: PasswordChangeHistoryScalarFieldEnum | PasswordChangeHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * PasswordChangeHistory create
+   */
+  export type PasswordChangeHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PasswordChangeHistory.
+     */
+    data: XOR<PasswordChangeHistoryCreateInput, PasswordChangeHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * PasswordChangeHistory createMany
+   */
+  export type PasswordChangeHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PasswordChangeHistories.
+     */
+    data: PasswordChangeHistoryCreateManyInput | PasswordChangeHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PasswordChangeHistory createManyAndReturn
+   */
+  export type PasswordChangeHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * The data used to create many PasswordChangeHistories.
+     */
+    data: PasswordChangeHistoryCreateManyInput | PasswordChangeHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PasswordChangeHistory update
+   */
+  export type PasswordChangeHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PasswordChangeHistory.
+     */
+    data: XOR<PasswordChangeHistoryUpdateInput, PasswordChangeHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which PasswordChangeHistory to update.
+     */
+    where: PasswordChangeHistoryWhereUniqueInput
+  }
+
+  /**
+   * PasswordChangeHistory updateMany
+   */
+  export type PasswordChangeHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PasswordChangeHistories.
+     */
+    data: XOR<PasswordChangeHistoryUpdateManyMutationInput, PasswordChangeHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which PasswordChangeHistories to update
+     */
+    where?: PasswordChangeHistoryWhereInput
+    /**
+     * Limit how many PasswordChangeHistories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PasswordChangeHistory updateManyAndReturn
+   */
+  export type PasswordChangeHistoryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * The data used to update PasswordChangeHistories.
+     */
+    data: XOR<PasswordChangeHistoryUpdateManyMutationInput, PasswordChangeHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which PasswordChangeHistories to update
+     */
+    where?: PasswordChangeHistoryWhereInput
+    /**
+     * Limit how many PasswordChangeHistories to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PasswordChangeHistory upsert
+   */
+  export type PasswordChangeHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PasswordChangeHistory to update in case it exists.
+     */
+    where: PasswordChangeHistoryWhereUniqueInput
+    /**
+     * In case the PasswordChangeHistory found by the `where` argument doesn't exist, create a new PasswordChangeHistory with this data.
+     */
+    create: XOR<PasswordChangeHistoryCreateInput, PasswordChangeHistoryUncheckedCreateInput>
+    /**
+     * In case the PasswordChangeHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PasswordChangeHistoryUpdateInput, PasswordChangeHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * PasswordChangeHistory delete
+   */
+  export type PasswordChangeHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which PasswordChangeHistory to delete.
+     */
+    where: PasswordChangeHistoryWhereUniqueInput
+  }
+
+  /**
+   * PasswordChangeHistory deleteMany
+   */
+  export type PasswordChangeHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PasswordChangeHistories to delete
+     */
+    where?: PasswordChangeHistoryWhereInput
+    /**
+     * Limit how many PasswordChangeHistories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PasswordChangeHistory without action
+   */
+  export type PasswordChangeHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PasswordChangeHistory
+     */
+    select?: PasswordChangeHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PasswordChangeHistory
+     */
+    omit?: PasswordChangeHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PasswordChangeHistoryInclude<ExtArgs> | null
   }
 
 
@@ -21340,6 +22518,16 @@ export namespace Prisma {
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+  export const PasswordChangeHistoryScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    changedAt: 'changedAt',
+    reason: 'reason'
+  };
+
+  export type PasswordChangeHistoryScalarFieldEnum = (typeof PasswordChangeHistoryScalarFieldEnum)[keyof typeof PasswordChangeHistoryScalarFieldEnum]
+
+
   export const ClientScalarFieldEnum: {
     id: 'id',
     typeClient: 'typeClient',
@@ -21785,6 +22973,7 @@ export namespace Prisma {
     transactions?: TransactionListRelationFilter
     timeEntries?: TimeEntryListRelationFilter
     taskNotes?: TaskNoteListRelationFilter
+    passwordChangeHistory?: PasswordChangeHistoryListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -21807,6 +22996,7 @@ export namespace Prisma {
     transactions?: TransactionOrderByRelationAggregateInput
     timeEntries?: TimeEntryOrderByRelationAggregateInput
     taskNotes?: TaskNoteOrderByRelationAggregateInput
+    passwordChangeHistory?: PasswordChangeHistoryOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -21832,6 +23022,7 @@ export namespace Prisma {
     transactions?: TransactionListRelationFilter
     timeEntries?: TimeEntryListRelationFilter
     taskNotes?: TaskNoteListRelationFilter
+    passwordChangeHistory?: PasswordChangeHistoryListRelationFilter
   }, "id" | "username" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -21874,6 +23065,56 @@ export namespace Prisma {
     roleId?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  }
+
+  export type PasswordChangeHistoryWhereInput = {
+    AND?: PasswordChangeHistoryWhereInput | PasswordChangeHistoryWhereInput[]
+    OR?: PasswordChangeHistoryWhereInput[]
+    NOT?: PasswordChangeHistoryWhereInput | PasswordChangeHistoryWhereInput[]
+    id?: StringFilter<"PasswordChangeHistory"> | string
+    userId?: StringFilter<"PasswordChangeHistory"> | string
+    changedAt?: DateTimeFilter<"PasswordChangeHistory"> | Date | string
+    reason?: StringNullableFilter<"PasswordChangeHistory"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type PasswordChangeHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    changedAt?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type PasswordChangeHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PasswordChangeHistoryWhereInput | PasswordChangeHistoryWhereInput[]
+    OR?: PasswordChangeHistoryWhereInput[]
+    NOT?: PasswordChangeHistoryWhereInput | PasswordChangeHistoryWhereInput[]
+    userId?: StringFilter<"PasswordChangeHistory"> | string
+    changedAt?: DateTimeFilter<"PasswordChangeHistory"> | Date | string
+    reason?: StringNullableFilter<"PasswordChangeHistory"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type PasswordChangeHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    changedAt?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    _count?: PasswordChangeHistoryCountOrderByAggregateInput
+    _max?: PasswordChangeHistoryMaxOrderByAggregateInput
+    _min?: PasswordChangeHistoryMinOrderByAggregateInput
+  }
+
+  export type PasswordChangeHistoryScalarWhereWithAggregatesInput = {
+    AND?: PasswordChangeHistoryScalarWhereWithAggregatesInput | PasswordChangeHistoryScalarWhereWithAggregatesInput[]
+    OR?: PasswordChangeHistoryScalarWhereWithAggregatesInput[]
+    NOT?: PasswordChangeHistoryScalarWhereWithAggregatesInput | PasswordChangeHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PasswordChangeHistory"> | string
+    userId?: StringWithAggregatesFilter<"PasswordChangeHistory"> | string
+    changedAt?: DateTimeWithAggregatesFilter<"PasswordChangeHistory"> | Date | string
+    reason?: StringNullableWithAggregatesFilter<"PasswordChangeHistory"> | string | null
   }
 
   export type ClientWhereInput = {
@@ -23268,6 +24509,7 @@ export namespace Prisma {
     transactions?: TransactionCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -23289,6 +24531,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -23310,6 +24553,7 @@ export namespace Prisma {
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -23331,6 +24575,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -23384,6 +24629,54 @@ export namespace Prisma {
     roleId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PasswordChangeHistoryCreateInput = {
+    id?: string
+    changedAt?: Date | string
+    reason?: string | null
+    user: UserCreateNestedOneWithoutPasswordChangeHistoryInput
+  }
+
+  export type PasswordChangeHistoryUncheckedCreateInput = {
+    id?: string
+    userId: string
+    changedAt?: Date | string
+    reason?: string | null
+  }
+
+  export type PasswordChangeHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: UserUpdateOneRequiredWithoutPasswordChangeHistoryNestedInput
+  }
+
+  export type PasswordChangeHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PasswordChangeHistoryCreateManyInput = {
+    id?: string
+    userId: string
+    changedAt?: Date | string
+    reason?: string | null
+  }
+
+  export type PasswordChangeHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PasswordChangeHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ClientCreateInput = {
@@ -25031,6 +26324,12 @@ export namespace Prisma {
     none?: TaskNoteWhereInput
   }
 
+  export type PasswordChangeHistoryListRelationFilter = {
+    every?: PasswordChangeHistoryWhereInput
+    some?: PasswordChangeHistoryWhereInput
+    none?: PasswordChangeHistoryWhereInput
+  }
+
   export type TransactionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -25040,6 +26339,10 @@ export namespace Prisma {
   }
 
   export type TaskNoteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PasswordChangeHistoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -25117,6 +26420,32 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type PasswordChangeHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    changedAt?: SortOrder
+    reason?: SortOrder
+  }
+
+  export type PasswordChangeHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    changedAt?: SortOrder
+    reason?: SortOrder
+  }
+
+  export type PasswordChangeHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    changedAt?: SortOrder
+    reason?: SortOrder
   }
 
   export type ProjectListRelationFilter = {
@@ -25570,11 +26899,6 @@ export namespace Prisma {
   export type TaskScalarRelationFilter = {
     is?: TaskWhereInput
     isNot?: TaskWhereInput
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
   }
 
   export type TaskNoteCountOrderByAggregateInput = {
@@ -26194,6 +27518,13 @@ export namespace Prisma {
     connect?: TaskNoteWhereUniqueInput | TaskNoteWhereUniqueInput[]
   }
 
+  export type PasswordChangeHistoryCreateNestedManyWithoutUserInput = {
+    create?: XOR<PasswordChangeHistoryCreateWithoutUserInput, PasswordChangeHistoryUncheckedCreateWithoutUserInput> | PasswordChangeHistoryCreateWithoutUserInput[] | PasswordChangeHistoryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PasswordChangeHistoryCreateOrConnectWithoutUserInput | PasswordChangeHistoryCreateOrConnectWithoutUserInput[]
+    createMany?: PasswordChangeHistoryCreateManyUserInputEnvelope
+    connect?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+  }
+
   export type TransactionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<TransactionCreateWithoutUserInput, TransactionUncheckedCreateWithoutUserInput> | TransactionCreateWithoutUserInput[] | TransactionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: TransactionCreateOrConnectWithoutUserInput | TransactionCreateOrConnectWithoutUserInput[]
@@ -26213,6 +27544,13 @@ export namespace Prisma {
     connectOrCreate?: TaskNoteCreateOrConnectWithoutUserInput | TaskNoteCreateOrConnectWithoutUserInput[]
     createMany?: TaskNoteCreateManyUserInputEnvelope
     connect?: TaskNoteWhereUniqueInput | TaskNoteWhereUniqueInput[]
+  }
+
+  export type PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<PasswordChangeHistoryCreateWithoutUserInput, PasswordChangeHistoryUncheckedCreateWithoutUserInput> | PasswordChangeHistoryCreateWithoutUserInput[] | PasswordChangeHistoryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PasswordChangeHistoryCreateOrConnectWithoutUserInput | PasswordChangeHistoryCreateOrConnectWithoutUserInput[]
+    createMany?: PasswordChangeHistoryCreateManyUserInputEnvelope
+    connect?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -26275,6 +27613,20 @@ export namespace Prisma {
     deleteMany?: TaskNoteScalarWhereInput | TaskNoteScalarWhereInput[]
   }
 
+  export type PasswordChangeHistoryUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PasswordChangeHistoryCreateWithoutUserInput, PasswordChangeHistoryUncheckedCreateWithoutUserInput> | PasswordChangeHistoryCreateWithoutUserInput[] | PasswordChangeHistoryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PasswordChangeHistoryCreateOrConnectWithoutUserInput | PasswordChangeHistoryCreateOrConnectWithoutUserInput[]
+    upsert?: PasswordChangeHistoryUpsertWithWhereUniqueWithoutUserInput | PasswordChangeHistoryUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PasswordChangeHistoryCreateManyUserInputEnvelope
+    set?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+    disconnect?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+    delete?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+    connect?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+    update?: PasswordChangeHistoryUpdateWithWhereUniqueWithoutUserInput | PasswordChangeHistoryUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PasswordChangeHistoryUpdateManyWithWhereWithoutUserInput | PasswordChangeHistoryUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PasswordChangeHistoryScalarWhereInput | PasswordChangeHistoryScalarWhereInput[]
+  }
+
   export type TransactionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<TransactionCreateWithoutUserInput, TransactionUncheckedCreateWithoutUserInput> | TransactionCreateWithoutUserInput[] | TransactionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: TransactionCreateOrConnectWithoutUserInput | TransactionCreateOrConnectWithoutUserInput[]
@@ -26315,6 +27667,34 @@ export namespace Prisma {
     update?: TaskNoteUpdateWithWhereUniqueWithoutUserInput | TaskNoteUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: TaskNoteUpdateManyWithWhereWithoutUserInput | TaskNoteUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: TaskNoteScalarWhereInput | TaskNoteScalarWhereInput[]
+  }
+
+  export type PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PasswordChangeHistoryCreateWithoutUserInput, PasswordChangeHistoryUncheckedCreateWithoutUserInput> | PasswordChangeHistoryCreateWithoutUserInput[] | PasswordChangeHistoryUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PasswordChangeHistoryCreateOrConnectWithoutUserInput | PasswordChangeHistoryCreateOrConnectWithoutUserInput[]
+    upsert?: PasswordChangeHistoryUpsertWithWhereUniqueWithoutUserInput | PasswordChangeHistoryUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PasswordChangeHistoryCreateManyUserInputEnvelope
+    set?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+    disconnect?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+    delete?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+    connect?: PasswordChangeHistoryWhereUniqueInput | PasswordChangeHistoryWhereUniqueInput[]
+    update?: PasswordChangeHistoryUpdateWithWhereUniqueWithoutUserInput | PasswordChangeHistoryUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PasswordChangeHistoryUpdateManyWithWhereWithoutUserInput | PasswordChangeHistoryUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PasswordChangeHistoryScalarWhereInput | PasswordChangeHistoryScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutPasswordChangeHistoryInput = {
+    create?: XOR<UserCreateWithoutPasswordChangeHistoryInput, UserUncheckedCreateWithoutPasswordChangeHistoryInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPasswordChangeHistoryInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutPasswordChangeHistoryNestedInput = {
+    create?: XOR<UserCreateWithoutPasswordChangeHistoryInput, UserUncheckedCreateWithoutPasswordChangeHistoryInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPasswordChangeHistoryInput
+    upsert?: UserUpsertWithoutPasswordChangeHistoryInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPasswordChangeHistoryInput, UserUpdateWithoutPasswordChangeHistoryInput>, UserUncheckedUpdateWithoutPasswordChangeHistoryInput>
   }
 
   export type ProjectCreateNestedManyWithoutClientInput = {
@@ -27797,6 +29177,7 @@ export namespace Prisma {
     transactions?: TransactionCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutRoleInput = {
@@ -27817,6 +29198,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRoleInput = {
@@ -27979,6 +29361,28 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PasswordChangeHistoryCreateWithoutUserInput = {
+    id?: string
+    changedAt?: Date | string
+    reason?: string | null
+  }
+
+  export type PasswordChangeHistoryUncheckedCreateWithoutUserInput = {
+    id?: string
+    changedAt?: Date | string
+    reason?: string | null
+  }
+
+  export type PasswordChangeHistoryCreateOrConnectWithoutUserInput = {
+    where: PasswordChangeHistoryWhereUniqueInput
+    create: XOR<PasswordChangeHistoryCreateWithoutUserInput, PasswordChangeHistoryUncheckedCreateWithoutUserInput>
+  }
+
+  export type PasswordChangeHistoryCreateManyUserInputEnvelope = {
+    data: PasswordChangeHistoryCreateManyUserInput | PasswordChangeHistoryCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type RoleUpsertWithoutUsersInput = {
     update: XOR<RoleUpdateWithoutUsersInput, RoleUncheckedUpdateWithoutUsersInput>
     create: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
@@ -28094,6 +29498,132 @@ export namespace Prisma {
     contenu?: StringFilter<"TaskNote"> | string
     createdAt?: DateTimeFilter<"TaskNote"> | Date | string
     updatedAt?: DateTimeFilter<"TaskNote"> | Date | string
+  }
+
+  export type PasswordChangeHistoryUpsertWithWhereUniqueWithoutUserInput = {
+    where: PasswordChangeHistoryWhereUniqueInput
+    update: XOR<PasswordChangeHistoryUpdateWithoutUserInput, PasswordChangeHistoryUncheckedUpdateWithoutUserInput>
+    create: XOR<PasswordChangeHistoryCreateWithoutUserInput, PasswordChangeHistoryUncheckedCreateWithoutUserInput>
+  }
+
+  export type PasswordChangeHistoryUpdateWithWhereUniqueWithoutUserInput = {
+    where: PasswordChangeHistoryWhereUniqueInput
+    data: XOR<PasswordChangeHistoryUpdateWithoutUserInput, PasswordChangeHistoryUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PasswordChangeHistoryUpdateManyWithWhereWithoutUserInput = {
+    where: PasswordChangeHistoryScalarWhereInput
+    data: XOR<PasswordChangeHistoryUpdateManyMutationInput, PasswordChangeHistoryUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type PasswordChangeHistoryScalarWhereInput = {
+    AND?: PasswordChangeHistoryScalarWhereInput | PasswordChangeHistoryScalarWhereInput[]
+    OR?: PasswordChangeHistoryScalarWhereInput[]
+    NOT?: PasswordChangeHistoryScalarWhereInput | PasswordChangeHistoryScalarWhereInput[]
+    id?: StringFilter<"PasswordChangeHistory"> | string
+    userId?: StringFilter<"PasswordChangeHistory"> | string
+    changedAt?: DateTimeFilter<"PasswordChangeHistory"> | Date | string
+    reason?: StringNullableFilter<"PasswordChangeHistory"> | string | null
+  }
+
+  export type UserCreateWithoutPasswordChangeHistoryInput = {
+    id?: string
+    username: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    phoneNumber?: string | null
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    city?: string | null
+    country?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    role?: RoleCreateNestedOneWithoutUsersInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+    timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
+    taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutPasswordChangeHistoryInput = {
+    id?: string
+    username: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    phoneNumber?: string | null
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    city?: string | null
+    country?: string | null
+    isActive?: boolean
+    roleId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
+    taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPasswordChangeHistoryInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPasswordChangeHistoryInput, UserUncheckedCreateWithoutPasswordChangeHistoryInput>
+  }
+
+  export type UserUpsertWithoutPasswordChangeHistoryInput = {
+    update: XOR<UserUpdateWithoutPasswordChangeHistoryInput, UserUncheckedUpdateWithoutPasswordChangeHistoryInput>
+    create: XOR<UserCreateWithoutPasswordChangeHistoryInput, UserUncheckedCreateWithoutPasswordChangeHistoryInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPasswordChangeHistoryInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPasswordChangeHistoryInput, UserUncheckedUpdateWithoutPasswordChangeHistoryInput>
+  }
+
+  export type UserUpdateWithoutPasswordChangeHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: RoleUpdateOneWithoutUsersNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+    timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
+    taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPasswordChangeHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+    taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProjectCreateWithoutClientInput = {
@@ -29351,6 +30881,7 @@ export namespace Prisma {
     role?: RoleCreateNestedOneWithoutUsersInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTaskNotesInput = {
@@ -29371,6 +30902,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTaskNotesInput = {
@@ -29450,6 +30982,7 @@ export namespace Prisma {
     role?: RoleUpdateOneWithoutUsersNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTaskNotesInput = {
@@ -29470,6 +31003,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutTimeEntriesInput = {
@@ -29490,6 +31024,7 @@ export namespace Prisma {
     role?: RoleCreateNestedOneWithoutUsersInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTimeEntriesInput = {
@@ -29510,6 +31045,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTimeEntriesInput = {
@@ -29708,6 +31244,7 @@ export namespace Prisma {
     role?: RoleUpdateOneWithoutUsersNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTimeEntriesInput = {
@@ -29728,6 +31265,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProjectUpsertWithoutTimeEntriesInput = {
@@ -30368,6 +31906,7 @@ export namespace Prisma {
     role?: RoleCreateNestedOneWithoutUsersInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutTransactionsInput = {
@@ -30388,6 +31927,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutTransactionsInput = {
@@ -30424,6 +31964,7 @@ export namespace Prisma {
     role?: RoleUpdateOneWithoutUsersNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTransactionsInput = {
@@ -30444,6 +31985,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClientCreateWithoutBankHoursInput = {
@@ -31890,6 +33432,7 @@ export namespace Prisma {
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRoleInput = {
@@ -31910,6 +33453,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -31957,6 +33501,12 @@ export namespace Prisma {
     contenu: string
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type PasswordChangeHistoryCreateManyUserInput = {
+    id?: string
+    changedAt?: Date | string
+    reason?: string | null
   }
 
   export type TransactionUpdateWithoutUserInput = {
@@ -32049,6 +33599,24 @@ export namespace Prisma {
     contenu?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PasswordChangeHistoryUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PasswordChangeHistoryUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PasswordChangeHistoryUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ProjectCreateManyClientInput = {

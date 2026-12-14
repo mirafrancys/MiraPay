@@ -39,9 +39,20 @@ model User {
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  transactions Transaction[]
-  timeEntries  TimeEntry[]
-  taskNotes    TaskNote[]
+  transactions          Transaction[]
+  timeEntries           TimeEntry[]
+  taskNotes             TaskNote[]
+  passwordChangeHistory PasswordChangeHistory[]
+}
+
+model PasswordChangeHistory {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  changedAt DateTime @default(now())
+  reason    String?
+
+  @@index([userId])
 }
 
 model Client {

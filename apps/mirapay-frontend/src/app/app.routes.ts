@@ -10,6 +10,10 @@ export const appRoutes: Route[] = [
     path: 'register', 
     loadComponent: () => import('./pages/auth/register').then(m => m.RegisterComponent) 
   },
+  { 
+    path: 'forgot-password', 
+    loadComponent: () => import('./pages/auth/forgot-password').then(m => m.ForgotPasswordComponent) 
+  },
   {
     path: '',
     canActivate: [authGuard],
