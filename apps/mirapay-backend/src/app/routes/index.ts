@@ -11,6 +11,8 @@ import bankHoursRoutes from './bank-hours';
 import soumissionsRoutes from './soumissions';
 import contratsRoutes from './contrats';
 import contactsRoutes from './contacts';
+import settingsRoutes from './settings';
+import documentsRoutes from './documents';
 
 const router = Router();
 
@@ -26,5 +28,7 @@ router.use('/bank-hours', bankHoursRoutes);
 router.use('/soumissions', soumissionsRoutes);
 router.use('/contrats', contratsRoutes);
 router.use('/contacts', contactsRoutes);
+router.use('/settings', settingsRoutes);
+router.use('/documents', documentsRoutes);
 
 export default router;

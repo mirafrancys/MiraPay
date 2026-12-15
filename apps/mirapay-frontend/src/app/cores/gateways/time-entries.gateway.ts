@@ -13,6 +13,7 @@ export class TimeEntriesGateway {
   getAll(filters: {
     projetId?: string;
     userId?: string;
+    tacheId?: string;
     statut?: string;
     estFacturable?: boolean;
     dateDebut?: string;
@@ -41,5 +42,25 @@ export class TimeEntriesGateway {
 
   delete(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  getActivePunch(userId: string): Observable<ITimeEntry | null> {
+    return this.http.get<ITimeEntry | null>(`${this.apiUrl}/active`, {
+      params: { userId },
+    });
+  }
+
+  punchIn(userId: string, tacheId: string, commentaire?: string): Observable<ITimeEntry> {
+    return this.http.post<ITimeEntry>(`${this.apiUrl}/punch-in`, {
+      userId,
+      tacheId,
+      commentaire,
+    });
+  }
+
+  punchOut(id: string, commentaire?: string): Observable<ITimeEntry> {
+    return this.http.post<ITimeEntry>(`${this.apiUrl}/${id}/punch-out`, {
+      commentaire,
+    });
   }
 }

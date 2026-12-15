@@ -306,5 +306,32 @@
       "STATUS": "Statut"
     },
     "EMPTY_STATE": "Aucun contrat trouvé."
+  },
+  "TASKS": {
+    "WORK_TRACKING": "Suivi de la tâche",
+    "DOCS_TITLE": "Documents de la tâche",
+    "DOCS_DATE": "Date du document",
+    "DOCS_FILE": "Fichier",
+    "DOCS_UPLOAD": "Joindre le document",
+    "DOCS_DOWNLOAD": "Télécharger",
+    "DOCS_DELETE": "Supprimer",
+    "DOCS_EMPTY": "Aucun document rattaché à cette tâche.",
+    "PUNCH_IN": "Punch In",
+    "PUNCH_OUT": "Punch Out",
+    "PUNCH_ACTIVE": "Punch en cours depuis",
+    "TIME_RANGE_TITLE": "Saisie par plage horaire",
+    "START_TIME": "Début",
+    "END_TIME": "Fin",
+    "ADD_TIME": "Enregistrer le temps",
+    "NOTES_TITLE": "Notes de suivi",
+    "NOTES_PLACEHOLDER": "Ajouter une note de suivi...",
+    "NOTES_ADD": "Ajouter la note",
+    "NOTES_EMPTY": "Aucune note de suivi."
+  },
+  "SETTINGS": {
+    "STORAGE_TITLE": "Stockage des documents",
+    "STORAGE_PATH": "Répertoire de stockage côté serveur",
+    "STORAGE_SAVE": "Enregistrer l'emplacement",
+    "STORAGE_SAVED": "Emplacement de stockage mis à jour."
   }
 }

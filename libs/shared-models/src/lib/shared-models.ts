@@ -121,6 +121,30 @@ export interface ITaskNote {
   updatedAt: Date | string;
 }
 
+export interface ITaskDocument {
+  id: string;
+  projetId: string;
+  projet?: IProject;
+  tacheId: string;
+  tache?: ITask;
+  userId: string;
+  user?: IUser;
+  dateDocument: Date | string;
+  nomOriginal: string;
+  nomStocke: string;
+  mimeType: string;
+  tailleOctets: number;
+  cheminComplet: string;
+  createdAt: Date | string;
+  updatedAt: Date | string;
+}
+
+export interface IStorageConfig {
+  storagePath: string;
+  isDefault: boolean;
+  writable: boolean;
+}
+
 export interface ITimeEntry {
   id: string;
   userId: string;
@@ -131,6 +155,9 @@ export interface ITimeEntry {
   tacheId?: string;
   tache?: ITask;
   dureeHeures: number;
+  heureDebut?: Date | string | null;
+  heureFin?: Date | string | null;
+  enCours?: boolean;
   estFacturable: boolean;
   commentaire?: string;
   statut: string; // brouillon | approuve | facture

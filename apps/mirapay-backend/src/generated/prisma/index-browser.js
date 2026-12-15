@@ -236,10 +236,34 @@ exports.Prisma.TimeEntryScalarFieldEnum = {
   projetId: 'projetId',
   tacheId: 'tacheId',
   dureeHeures: 'dureeHeures',
+  heureDebut: 'heureDebut',
+  heureFin: 'heureFin',
+  enCours: 'enCours',
   estFacturable: 'estFacturable',
   commentaire: 'commentaire',
   statut: 'statut',
   bankHourId: 'bankHourId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AppSettingScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TaskDocumentScalarFieldEnum = {
+  id: 'id',
+  projetId: 'projetId',
+  tacheId: 'tacheId',
+  userId: 'userId',
+  dateDocument: 'dateDocument',
+  nomOriginal: 'nomOriginal',
+  nomStocke: 'nomStocke',
+  mimeType: 'mimeType',
+  tailleOctets: 'tailleOctets',
+  cheminComplet: 'cheminComplet',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -391,6 +415,8 @@ exports.Prisma.ModelName = {
   Task: 'Task',
   TaskNote: 'TaskNote',
   TimeEntry: 'TimeEntry',
+  AppSetting: 'AppSetting',
+  TaskDocument: 'TaskDocument',
   Invoice: 'Invoice',
   InvoiceLine: 'InvoiceLine',
   Transaction: 'Transaction',

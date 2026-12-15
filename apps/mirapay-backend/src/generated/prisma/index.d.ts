@@ -54,6 +54,16 @@ export type TaskNote = $Result.DefaultSelection<Prisma.$TaskNotePayload>
  */
 export type TimeEntry = $Result.DefaultSelection<Prisma.$TimeEntryPayload>
 /**
+ * Model AppSetting
+ * 
+ */
+export type AppSetting = $Result.DefaultSelection<Prisma.$AppSettingPayload>
+/**
+ * Model TaskDocument
+ * 
+ */
+export type TaskDocument = $Result.DefaultSelection<Prisma.$TaskDocumentPayload>
+/**
  * Model Invoice
  * 
  */
@@ -294,6 +304,26 @@ export class PrismaClient<
     * ```
     */
   get timeEntry(): Prisma.TimeEntryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.appSetting`: Exposes CRUD operations for the **AppSetting** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AppSettings
+    * const appSettings = await prisma.appSetting.findMany()
+    * ```
+    */
+  get appSetting(): Prisma.AppSettingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.taskDocument`: Exposes CRUD operations for the **TaskDocument** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TaskDocuments
+    * const taskDocuments = await prisma.taskDocument.findMany()
+    * ```
+    */
+  get taskDocument(): Prisma.TaskDocumentDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.invoice`: Exposes CRUD operations for the **Invoice** model.
@@ -816,6 +846,8 @@ export namespace Prisma {
     Task: 'Task',
     TaskNote: 'TaskNote',
     TimeEntry: 'TimeEntry',
+    AppSetting: 'AppSetting',
+    TaskDocument: 'TaskDocument',
     Invoice: 'Invoice',
     InvoiceLine: 'InvoiceLine',
     Transaction: 'Transaction',
@@ -839,7 +871,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "role" | "user" | "passwordChangeHistory" | "client" | "project" | "task" | "taskNote" | "timeEntry" | "invoice" | "invoiceLine" | "transaction" | "bankHour" | "contact" | "soumission" | "soumissionLine" | "contrat"
+      modelProps: "role" | "user" | "passwordChangeHistory" | "client" | "project" | "task" | "taskNote" | "timeEntry" | "appSetting" | "taskDocument" | "invoice" | "invoiceLine" | "transaction" | "bankHour" | "contact" | "soumission" | "soumissionLine" | "contrat"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1432,6 +1464,154 @@ export namespace Prisma {
           count: {
             args: Prisma.TimeEntryCountArgs<ExtArgs>
             result: $Utils.Optional<TimeEntryCountAggregateOutputType> | number
+          }
+        }
+      }
+      AppSetting: {
+        payload: Prisma.$AppSettingPayload<ExtArgs>
+        fields: Prisma.AppSettingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AppSettingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AppSettingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          findFirst: {
+            args: Prisma.AppSettingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AppSettingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          findMany: {
+            args: Prisma.AppSettingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+          }
+          create: {
+            args: Prisma.AppSettingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          createMany: {
+            args: Prisma.AppSettingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AppSettingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+          }
+          delete: {
+            args: Prisma.AppSettingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          update: {
+            args: Prisma.AppSettingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          deleteMany: {
+            args: Prisma.AppSettingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AppSettingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AppSettingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>[]
+          }
+          upsert: {
+            args: Prisma.AppSettingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppSettingPayload>
+          }
+          aggregate: {
+            args: Prisma.AppSettingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAppSetting>
+          }
+          groupBy: {
+            args: Prisma.AppSettingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AppSettingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AppSettingCountArgs<ExtArgs>
+            result: $Utils.Optional<AppSettingCountAggregateOutputType> | number
+          }
+        }
+      }
+      TaskDocument: {
+        payload: Prisma.$TaskDocumentPayload<ExtArgs>
+        fields: Prisma.TaskDocumentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TaskDocumentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TaskDocumentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>
+          }
+          findFirst: {
+            args: Prisma.TaskDocumentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TaskDocumentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>
+          }
+          findMany: {
+            args: Prisma.TaskDocumentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>[]
+          }
+          create: {
+            args: Prisma.TaskDocumentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>
+          }
+          createMany: {
+            args: Prisma.TaskDocumentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TaskDocumentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>[]
+          }
+          delete: {
+            args: Prisma.TaskDocumentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>
+          }
+          update: {
+            args: Prisma.TaskDocumentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>
+          }
+          deleteMany: {
+            args: Prisma.TaskDocumentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TaskDocumentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TaskDocumentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>[]
+          }
+          upsert: {
+            args: Prisma.TaskDocumentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaskDocumentPayload>
+          }
+          aggregate: {
+            args: Prisma.TaskDocumentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTaskDocument>
+          }
+          groupBy: {
+            args: Prisma.TaskDocumentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TaskDocumentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TaskDocumentCountArgs<ExtArgs>
+            result: $Utils.Optional<TaskDocumentCountAggregateOutputType> | number
           }
         }
       }
@@ -2143,6 +2323,8 @@ export namespace Prisma {
     task?: TaskOmit
     taskNote?: TaskNoteOmit
     timeEntry?: TimeEntryOmit
+    appSetting?: AppSettingOmit
+    taskDocument?: TaskDocumentOmit
     invoice?: InvoiceOmit
     invoiceLine?: InvoiceLineOmit
     transaction?: TransactionOmit
@@ -2265,6 +2447,7 @@ export namespace Prisma {
     transactions: number
     timeEntries: number
     taskNotes: number
+    taskDocuments: number
     passwordChangeHistory: number
   }
 
@@ -2272,6 +2455,7 @@ export namespace Prisma {
     transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
     timeEntries?: boolean | UserCountOutputTypeCountTimeEntriesArgs
     taskNotes?: boolean | UserCountOutputTypeCountTaskNotesArgs
+    taskDocuments?: boolean | UserCountOutputTypeCountTaskDocumentsArgs
     passwordChangeHistory?: boolean | UserCountOutputTypeCountPasswordChangeHistoryArgs
   }
 
@@ -2305,6 +2489,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountTaskNotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TaskNoteWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountTaskDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskDocumentWhereInput
   }
 
   /**
@@ -2398,6 +2589,7 @@ export namespace Prisma {
   export type ProjectCountOutputType = {
     tasks: number
     timeEntries: number
+    taskDocuments: number
     invoiceLines: number
     bankHours: number
   }
@@ -2405,6 +2597,7 @@ export namespace Prisma {
   export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     tasks?: boolean | ProjectCountOutputTypeCountTasksArgs
     timeEntries?: boolean | ProjectCountOutputTypeCountTimeEntriesArgs
+    taskDocuments?: boolean | ProjectCountOutputTypeCountTaskDocumentsArgs
     invoiceLines?: boolean | ProjectCountOutputTypeCountInvoiceLinesArgs
     bankHours?: boolean | ProjectCountOutputTypeCountBankHoursArgs
   }
@@ -2437,6 +2630,13 @@ export namespace Prisma {
   /**
    * ProjectCountOutputType without action
    */
+  export type ProjectCountOutputTypeCountTaskDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskDocumentWhereInput
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
   export type ProjectCountOutputTypeCountInvoiceLinesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InvoiceLineWhereInput
   }
@@ -2456,11 +2656,13 @@ export namespace Prisma {
   export type TaskCountOutputType = {
     timeEntries: number
     notes: number
+    documents: number
   }
 
   export type TaskCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     timeEntries?: boolean | TaskCountOutputTypeCountTimeEntriesArgs
     notes?: boolean | TaskCountOutputTypeCountNotesArgs
+    documents?: boolean | TaskCountOutputTypeCountDocumentsArgs
   }
 
   // Custom InputTypes
@@ -2486,6 +2688,13 @@ export namespace Prisma {
    */
   export type TaskCountOutputTypeCountNotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TaskNoteWhereInput
+  }
+
+  /**
+   * TaskCountOutputType without action
+   */
+  export type TaskCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskDocumentWhereInput
   }
 
 
@@ -4051,6 +4260,7 @@ export namespace Prisma {
     transactions?: boolean | User$transactionsArgs<ExtArgs>
     timeEntries?: boolean | User$timeEntriesArgs<ExtArgs>
     taskNotes?: boolean | User$taskNotesArgs<ExtArgs>
+    taskDocuments?: boolean | User$taskDocumentsArgs<ExtArgs>
     passwordChangeHistory?: boolean | User$passwordChangeHistoryArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -4117,6 +4327,7 @@ export namespace Prisma {
     transactions?: boolean | User$transactionsArgs<ExtArgs>
     timeEntries?: boolean | User$timeEntriesArgs<ExtArgs>
     taskNotes?: boolean | User$taskNotesArgs<ExtArgs>
+    taskDocuments?: boolean | User$taskDocumentsArgs<ExtArgs>
     passwordChangeHistory?: boolean | User$passwordChangeHistoryArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -4134,6 +4345,7 @@ export namespace Prisma {
       transactions: Prisma.$TransactionPayload<ExtArgs>[]
       timeEntries: Prisma.$TimeEntryPayload<ExtArgs>[]
       taskNotes: Prisma.$TaskNotePayload<ExtArgs>[]
+      taskDocuments: Prisma.$TaskDocumentPayload<ExtArgs>[]
       passwordChangeHistory: Prisma.$PasswordChangeHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -4550,6 +4762,7 @@ export namespace Prisma {
     transactions<T extends User$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     timeEntries<T extends User$timeEntriesArgs<ExtArgs> = {}>(args?: Subset<T, User$timeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     taskNotes<T extends User$taskNotesArgs<ExtArgs> = {}>(args?: Subset<T, User$taskNotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    taskDocuments<T extends User$taskDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, User$taskDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     passwordChangeHistory<T extends User$passwordChangeHistoryArgs<ExtArgs> = {}>(args?: Subset<T, User$passwordChangeHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PasswordChangeHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -5084,6 +5297,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TaskNoteScalarFieldEnum | TaskNoteScalarFieldEnum[]
+  }
+
+  /**
+   * User.taskDocuments
+   */
+  export type User$taskDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    where?: TaskDocumentWhereInput
+    orderBy?: TaskDocumentOrderByWithRelationInput | TaskDocumentOrderByWithRelationInput[]
+    cursor?: TaskDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskDocumentScalarFieldEnum | TaskDocumentScalarFieldEnum[]
   }
 
   /**
@@ -8006,6 +8243,7 @@ export namespace Prisma {
     client?: boolean | ClientDefaultArgs<ExtArgs>
     tasks?: boolean | Project$tasksArgs<ExtArgs>
     timeEntries?: boolean | Project$timeEntriesArgs<ExtArgs>
+    taskDocuments?: boolean | Project$taskDocumentsArgs<ExtArgs>
     invoiceLines?: boolean | Project$invoiceLinesArgs<ExtArgs>
     bankHours?: boolean | Project$bankHoursArgs<ExtArgs>
     contrat?: boolean | Project$contratArgs<ExtArgs>
@@ -8096,6 +8334,7 @@ export namespace Prisma {
     client?: boolean | ClientDefaultArgs<ExtArgs>
     tasks?: boolean | Project$tasksArgs<ExtArgs>
     timeEntries?: boolean | Project$timeEntriesArgs<ExtArgs>
+    taskDocuments?: boolean | Project$taskDocumentsArgs<ExtArgs>
     invoiceLines?: boolean | Project$invoiceLinesArgs<ExtArgs>
     bankHours?: boolean | Project$bankHoursArgs<ExtArgs>
     contrat?: boolean | Project$contratArgs<ExtArgs>
@@ -8116,6 +8355,7 @@ export namespace Prisma {
       client: Prisma.$ClientPayload<ExtArgs>
       tasks: Prisma.$TaskPayload<ExtArgs>[]
       timeEntries: Prisma.$TimeEntryPayload<ExtArgs>[]
+      taskDocuments: Prisma.$TaskDocumentPayload<ExtArgs>[]
       invoiceLines: Prisma.$InvoiceLinePayload<ExtArgs>[]
       bankHours: Prisma.$BankHourPayload<ExtArgs>[]
       contrat: Prisma.$ContratPayload<ExtArgs> | null
@@ -8540,6 +8780,7 @@ export namespace Prisma {
     client<T extends ClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientDefaultArgs<ExtArgs>>): Prisma__ClientClient<$Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     tasks<T extends Project$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Project$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     timeEntries<T extends Project$timeEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Project$timeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    taskDocuments<T extends Project$taskDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, Project$taskDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoiceLines<T extends Project$invoiceLinesArgs<ExtArgs> = {}>(args?: Subset<T, Project$invoiceLinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bankHours<T extends Project$bankHoursArgs<ExtArgs> = {}>(args?: Subset<T, Project$bankHoursArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankHourPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contrat<T extends Project$contratArgs<ExtArgs> = {}>(args?: Subset<T, Project$contratArgs<ExtArgs>>): Prisma__ContratClient<$Result.GetResult<Prisma.$ContratPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -9043,6 +9284,30 @@ export namespace Prisma {
   }
 
   /**
+   * Project.taskDocuments
+   */
+  export type Project$taskDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    where?: TaskDocumentWhereInput
+    orderBy?: TaskDocumentOrderByWithRelationInput | TaskDocumentOrderByWithRelationInput[]
+    cursor?: TaskDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskDocumentScalarFieldEnum | TaskDocumentScalarFieldEnum[]
+  }
+
+  /**
    * Project.invoiceLines
    */
   export type Project$invoiceLinesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9351,6 +9616,7 @@ export namespace Prisma {
     projet?: boolean | ProjectDefaultArgs<ExtArgs>
     timeEntries?: boolean | Task$timeEntriesArgs<ExtArgs>
     notes?: boolean | Task$notesArgs<ExtArgs>
+    documents?: boolean | Task$documentsArgs<ExtArgs>
     _count?: boolean | TaskCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["task"]>
 
@@ -9406,6 +9672,7 @@ export namespace Prisma {
     projet?: boolean | ProjectDefaultArgs<ExtArgs>
     timeEntries?: boolean | Task$timeEntriesArgs<ExtArgs>
     notes?: boolean | Task$notesArgs<ExtArgs>
+    documents?: boolean | Task$documentsArgs<ExtArgs>
     _count?: boolean | TaskCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TaskIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9421,6 +9688,7 @@ export namespace Prisma {
       projet: Prisma.$ProjectPayload<ExtArgs>
       timeEntries: Prisma.$TimeEntryPayload<ExtArgs>[]
       notes: Prisma.$TaskNotePayload<ExtArgs>[]
+      documents: Prisma.$TaskDocumentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9832,6 +10100,7 @@ export namespace Prisma {
     projet<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     timeEntries<T extends Task$timeEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Task$timeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TimeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notes<T extends Task$notesArgs<ExtArgs> = {}>(args?: Subset<T, Task$notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documents<T extends Task$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Task$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10319,6 +10588,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TaskNoteScalarFieldEnum | TaskNoteScalarFieldEnum[]
+  }
+
+  /**
+   * Task.documents
+   */
+  export type Task$documentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    where?: TaskDocumentWhereInput
+    orderBy?: TaskDocumentOrderByWithRelationInput | TaskDocumentOrderByWithRelationInput[]
+    cursor?: TaskDocumentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaskDocumentScalarFieldEnum | TaskDocumentScalarFieldEnum[]
   }
 
   /**
@@ -11451,6 +11744,9 @@ export namespace Prisma {
     projetId: string | null
     tacheId: string | null
     dureeHeures: number | null
+    heureDebut: Date | null
+    heureFin: Date | null
+    enCours: boolean | null
     estFacturable: boolean | null
     commentaire: string | null
     statut: string | null
@@ -11466,6 +11762,9 @@ export namespace Prisma {
     projetId: string | null
     tacheId: string | null
     dureeHeures: number | null
+    heureDebut: Date | null
+    heureFin: Date | null
+    enCours: boolean | null
     estFacturable: boolean | null
     commentaire: string | null
     statut: string | null
@@ -11481,6 +11780,9 @@ export namespace Prisma {
     projetId: number
     tacheId: number
     dureeHeures: number
+    heureDebut: number
+    heureFin: number
+    enCours: number
     estFacturable: number
     commentaire: number
     statut: number
@@ -11506,6 +11808,9 @@ export namespace Prisma {
     projetId?: true
     tacheId?: true
     dureeHeures?: true
+    heureDebut?: true
+    heureFin?: true
+    enCours?: true
     estFacturable?: true
     commentaire?: true
     statut?: true
@@ -11521,6 +11826,9 @@ export namespace Prisma {
     projetId?: true
     tacheId?: true
     dureeHeures?: true
+    heureDebut?: true
+    heureFin?: true
+    enCours?: true
     estFacturable?: true
     commentaire?: true
     statut?: true
@@ -11536,6 +11844,9 @@ export namespace Prisma {
     projetId?: true
     tacheId?: true
     dureeHeures?: true
+    heureDebut?: true
+    heureFin?: true
+    enCours?: true
     estFacturable?: true
     commentaire?: true
     statut?: true
@@ -11638,6 +11949,9 @@ export namespace Prisma {
     projetId: string
     tacheId: string | null
     dureeHeures: number
+    heureDebut: Date | null
+    heureFin: Date | null
+    enCours: boolean
     estFacturable: boolean
     commentaire: string | null
     statut: string
@@ -11672,6 +11986,9 @@ export namespace Prisma {
     projetId?: boolean
     tacheId?: boolean
     dureeHeures?: boolean
+    heureDebut?: boolean
+    heureFin?: boolean
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: boolean
     statut?: boolean
@@ -11693,6 +12010,9 @@ export namespace Prisma {
     projetId?: boolean
     tacheId?: boolean
     dureeHeures?: boolean
+    heureDebut?: boolean
+    heureFin?: boolean
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: boolean
     statut?: boolean
@@ -11712,6 +12032,9 @@ export namespace Prisma {
     projetId?: boolean
     tacheId?: boolean
     dureeHeures?: boolean
+    heureDebut?: boolean
+    heureFin?: boolean
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: boolean
     statut?: boolean
@@ -11731,6 +12054,9 @@ export namespace Prisma {
     projetId?: boolean
     tacheId?: boolean
     dureeHeures?: boolean
+    heureDebut?: boolean
+    heureFin?: boolean
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: boolean
     statut?: boolean
@@ -11739,7 +12065,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type TimeEntryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "date" | "projetId" | "tacheId" | "dureeHeures" | "estFacturable" | "commentaire" | "statut" | "bankHourId" | "createdAt" | "updatedAt", ExtArgs["result"]["timeEntry"]>
+  export type TimeEntryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "date" | "projetId" | "tacheId" | "dureeHeures" | "heureDebut" | "heureFin" | "enCours" | "estFacturable" | "commentaire" | "statut" | "bankHourId" | "createdAt" | "updatedAt", ExtArgs["result"]["timeEntry"]>
   export type TimeEntryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     projet?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -11777,6 +12103,9 @@ export namespace Prisma {
       projetId: string
       tacheId: string | null
       dureeHeures: number
+      heureDebut: Date | null
+      heureFin: Date | null
+      enCours: boolean
       estFacturable: boolean
       commentaire: string | null
       statut: string
@@ -12217,6 +12546,9 @@ export namespace Prisma {
     readonly projetId: FieldRef<"TimeEntry", 'String'>
     readonly tacheId: FieldRef<"TimeEntry", 'String'>
     readonly dureeHeures: FieldRef<"TimeEntry", 'Float'>
+    readonly heureDebut: FieldRef<"TimeEntry", 'DateTime'>
+    readonly heureFin: FieldRef<"TimeEntry", 'DateTime'>
+    readonly enCours: FieldRef<"TimeEntry", 'Boolean'>
     readonly estFacturable: FieldRef<"TimeEntry", 'Boolean'>
     readonly commentaire: FieldRef<"TimeEntry", 'String'>
     readonly statut: FieldRef<"TimeEntry", 'String'>
@@ -12701,6 +13033,2184 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TimeEntryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AppSetting
+   */
+
+  export type AggregateAppSetting = {
+    _count: AppSettingCountAggregateOutputType | null
+    _min: AppSettingMinAggregateOutputType | null
+    _max: AppSettingMaxAggregateOutputType | null
+  }
+
+  export type AppSettingMinAggregateOutputType = {
+    key: string | null
+    value: string | null
+    updatedAt: Date | null
+  }
+
+  export type AppSettingMaxAggregateOutputType = {
+    key: string | null
+    value: string | null
+    updatedAt: Date | null
+  }
+
+  export type AppSettingCountAggregateOutputType = {
+    key: number
+    value: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AppSettingMinAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+  }
+
+  export type AppSettingMaxAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+  }
+
+  export type AppSettingCountAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AppSettingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppSetting to aggregate.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AppSettings
+    **/
+    _count?: true | AppSettingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AppSettingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AppSettingMaxAggregateInputType
+  }
+
+  export type GetAppSettingAggregateType<T extends AppSettingAggregateArgs> = {
+        [P in keyof T & keyof AggregateAppSetting]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAppSetting[P]>
+      : GetScalarType<T[P], AggregateAppSetting[P]>
+  }
+
+
+
+
+  export type AppSettingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AppSettingWhereInput
+    orderBy?: AppSettingOrderByWithAggregationInput | AppSettingOrderByWithAggregationInput[]
+    by: AppSettingScalarFieldEnum[] | AppSettingScalarFieldEnum
+    having?: AppSettingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AppSettingCountAggregateInputType | true
+    _min?: AppSettingMinAggregateInputType
+    _max?: AppSettingMaxAggregateInputType
+  }
+
+  export type AppSettingGroupByOutputType = {
+    key: string
+    value: string
+    updatedAt: Date
+    _count: AppSettingCountAggregateOutputType | null
+    _min: AppSettingMinAggregateOutputType | null
+    _max: AppSettingMaxAggregateOutputType | null
+  }
+
+  type GetAppSettingGroupByPayload<T extends AppSettingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AppSettingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AppSettingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AppSettingGroupByOutputType[P]>
+            : GetScalarType<T[P], AppSettingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AppSettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["appSetting"]>
+
+  export type AppSettingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["appSetting"]>
+
+  export type AppSettingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["appSetting"]>
+
+  export type AppSettingSelectScalar = {
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AppSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"key" | "value" | "updatedAt", ExtArgs["result"]["appSetting"]>
+
+  export type $AppSettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AppSetting"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      key: string
+      value: string
+      updatedAt: Date
+    }, ExtArgs["result"]["appSetting"]>
+    composites: {}
+  }
+
+  type AppSettingGetPayload<S extends boolean | null | undefined | AppSettingDefaultArgs> = $Result.GetResult<Prisma.$AppSettingPayload, S>
+
+  type AppSettingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AppSettingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AppSettingCountAggregateInputType | true
+    }
+
+  export interface AppSettingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AppSetting'], meta: { name: 'AppSetting' } }
+    /**
+     * Find zero or one AppSetting that matches the filter.
+     * @param {AppSettingFindUniqueArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AppSettingFindUniqueArgs>(args: SelectSubset<T, AppSettingFindUniqueArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AppSetting that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AppSettingFindUniqueOrThrowArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AppSettingFindUniqueOrThrowArgs>(args: SelectSubset<T, AppSettingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AppSetting that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindFirstArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AppSettingFindFirstArgs>(args?: SelectSubset<T, AppSettingFindFirstArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AppSetting that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindFirstOrThrowArgs} args - Arguments to find a AppSetting
+     * @example
+     * // Get one AppSetting
+     * const appSetting = await prisma.appSetting.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AppSettingFindFirstOrThrowArgs>(args?: SelectSubset<T, AppSettingFindFirstOrThrowArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AppSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AppSettings
+     * const appSettings = await prisma.appSetting.findMany()
+     * 
+     * // Get first 10 AppSettings
+     * const appSettings = await prisma.appSetting.findMany({ take: 10 })
+     * 
+     * // Only select the `key`
+     * const appSettingWithKeyOnly = await prisma.appSetting.findMany({ select: { key: true } })
+     * 
+     */
+    findMany<T extends AppSettingFindManyArgs>(args?: SelectSubset<T, AppSettingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AppSetting.
+     * @param {AppSettingCreateArgs} args - Arguments to create a AppSetting.
+     * @example
+     * // Create one AppSetting
+     * const AppSetting = await prisma.appSetting.create({
+     *   data: {
+     *     // ... data to create a AppSetting
+     *   }
+     * })
+     * 
+     */
+    create<T extends AppSettingCreateArgs>(args: SelectSubset<T, AppSettingCreateArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AppSettings.
+     * @param {AppSettingCreateManyArgs} args - Arguments to create many AppSettings.
+     * @example
+     * // Create many AppSettings
+     * const appSetting = await prisma.appSetting.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AppSettingCreateManyArgs>(args?: SelectSubset<T, AppSettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AppSettings and returns the data saved in the database.
+     * @param {AppSettingCreateManyAndReturnArgs} args - Arguments to create many AppSettings.
+     * @example
+     * // Create many AppSettings
+     * const appSetting = await prisma.appSetting.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AppSettings and only return the `key`
+     * const appSettingWithKeyOnly = await prisma.appSetting.createManyAndReturn({
+     *   select: { key: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AppSettingCreateManyAndReturnArgs>(args?: SelectSubset<T, AppSettingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AppSetting.
+     * @param {AppSettingDeleteArgs} args - Arguments to delete one AppSetting.
+     * @example
+     * // Delete one AppSetting
+     * const AppSetting = await prisma.appSetting.delete({
+     *   where: {
+     *     // ... filter to delete one AppSetting
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AppSettingDeleteArgs>(args: SelectSubset<T, AppSettingDeleteArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AppSetting.
+     * @param {AppSettingUpdateArgs} args - Arguments to update one AppSetting.
+     * @example
+     * // Update one AppSetting
+     * const appSetting = await prisma.appSetting.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AppSettingUpdateArgs>(args: SelectSubset<T, AppSettingUpdateArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AppSettings.
+     * @param {AppSettingDeleteManyArgs} args - Arguments to filter AppSettings to delete.
+     * @example
+     * // Delete a few AppSettings
+     * const { count } = await prisma.appSetting.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AppSettingDeleteManyArgs>(args?: SelectSubset<T, AppSettingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AppSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AppSettings
+     * const appSetting = await prisma.appSetting.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AppSettingUpdateManyArgs>(args: SelectSubset<T, AppSettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AppSettings and returns the data updated in the database.
+     * @param {AppSettingUpdateManyAndReturnArgs} args - Arguments to update many AppSettings.
+     * @example
+     * // Update many AppSettings
+     * const appSetting = await prisma.appSetting.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AppSettings and only return the `key`
+     * const appSettingWithKeyOnly = await prisma.appSetting.updateManyAndReturn({
+     *   select: { key: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AppSettingUpdateManyAndReturnArgs>(args: SelectSubset<T, AppSettingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AppSetting.
+     * @param {AppSettingUpsertArgs} args - Arguments to update or create a AppSetting.
+     * @example
+     * // Update or create a AppSetting
+     * const appSetting = await prisma.appSetting.upsert({
+     *   create: {
+     *     // ... data to create a AppSetting
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AppSetting we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AppSettingUpsertArgs>(args: SelectSubset<T, AppSettingUpsertArgs<ExtArgs>>): Prisma__AppSettingClient<$Result.GetResult<Prisma.$AppSettingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AppSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingCountArgs} args - Arguments to filter AppSettings to count.
+     * @example
+     * // Count the number of AppSettings
+     * const count = await prisma.appSetting.count({
+     *   where: {
+     *     // ... the filter for the AppSettings we want to count
+     *   }
+     * })
+    **/
+    count<T extends AppSettingCountArgs>(
+      args?: Subset<T, AppSettingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AppSettingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AppSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AppSettingAggregateArgs>(args: Subset<T, AppSettingAggregateArgs>): Prisma.PrismaPromise<GetAppSettingAggregateType<T>>
+
+    /**
+     * Group by AppSetting.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppSettingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AppSettingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AppSettingGroupByArgs['orderBy'] }
+        : { orderBy?: AppSettingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AppSettingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAppSettingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AppSetting model
+   */
+  readonly fields: AppSettingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AppSetting.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AppSettingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AppSetting model
+   */
+  interface AppSettingFieldRefs {
+    readonly key: FieldRef<"AppSetting", 'String'>
+    readonly value: FieldRef<"AppSetting", 'String'>
+    readonly updatedAt: FieldRef<"AppSetting", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AppSetting findUnique
+   */
+  export type AppSettingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting findUniqueOrThrow
+   */
+  export type AppSettingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting findFirst
+   */
+  export type AppSettingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppSettings.
+     */
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting findFirstOrThrow
+   */
+  export type AppSettingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSetting to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppSettings.
+     */
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting findMany
+   */
+  export type AppSettingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter, which AppSettings to fetch.
+     */
+    where?: AppSettingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppSettings to fetch.
+     */
+    orderBy?: AppSettingOrderByWithRelationInput | AppSettingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AppSettings.
+     */
+    cursor?: AppSettingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppSettings.
+     */
+    distinct?: AppSettingScalarFieldEnum | AppSettingScalarFieldEnum[]
+  }
+
+  /**
+   * AppSetting create
+   */
+  export type AppSettingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data needed to create a AppSetting.
+     */
+    data: XOR<AppSettingCreateInput, AppSettingUncheckedCreateInput>
+  }
+
+  /**
+   * AppSetting createMany
+   */
+  export type AppSettingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AppSettings.
+     */
+    data: AppSettingCreateManyInput | AppSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AppSetting createManyAndReturn
+   */
+  export type AppSettingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data used to create many AppSettings.
+     */
+    data: AppSettingCreateManyInput | AppSettingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AppSetting update
+   */
+  export type AppSettingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data needed to update a AppSetting.
+     */
+    data: XOR<AppSettingUpdateInput, AppSettingUncheckedUpdateInput>
+    /**
+     * Choose, which AppSetting to update.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting updateMany
+   */
+  export type AppSettingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AppSettings.
+     */
+    data: XOR<AppSettingUpdateManyMutationInput, AppSettingUncheckedUpdateManyInput>
+    /**
+     * Filter which AppSettings to update
+     */
+    where?: AppSettingWhereInput
+    /**
+     * Limit how many AppSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AppSetting updateManyAndReturn
+   */
+  export type AppSettingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The data used to update AppSettings.
+     */
+    data: XOR<AppSettingUpdateManyMutationInput, AppSettingUncheckedUpdateManyInput>
+    /**
+     * Filter which AppSettings to update
+     */
+    where?: AppSettingWhereInput
+    /**
+     * Limit how many AppSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AppSetting upsert
+   */
+  export type AppSettingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * The filter to search for the AppSetting to update in case it exists.
+     */
+    where: AppSettingWhereUniqueInput
+    /**
+     * In case the AppSetting found by the `where` argument doesn't exist, create a new AppSetting with this data.
+     */
+    create: XOR<AppSettingCreateInput, AppSettingUncheckedCreateInput>
+    /**
+     * In case the AppSetting was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AppSettingUpdateInput, AppSettingUncheckedUpdateInput>
+  }
+
+  /**
+   * AppSetting delete
+   */
+  export type AppSettingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+    /**
+     * Filter which AppSetting to delete.
+     */
+    where: AppSettingWhereUniqueInput
+  }
+
+  /**
+   * AppSetting deleteMany
+   */
+  export type AppSettingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppSettings to delete
+     */
+    where?: AppSettingWhereInput
+    /**
+     * Limit how many AppSettings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AppSetting without action
+   */
+  export type AppSettingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppSetting
+     */
+    select?: AppSettingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AppSetting
+     */
+    omit?: AppSettingOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TaskDocument
+   */
+
+  export type AggregateTaskDocument = {
+    _count: TaskDocumentCountAggregateOutputType | null
+    _avg: TaskDocumentAvgAggregateOutputType | null
+    _sum: TaskDocumentSumAggregateOutputType | null
+    _min: TaskDocumentMinAggregateOutputType | null
+    _max: TaskDocumentMaxAggregateOutputType | null
+  }
+
+  export type TaskDocumentAvgAggregateOutputType = {
+    tailleOctets: number | null
+  }
+
+  export type TaskDocumentSumAggregateOutputType = {
+    tailleOctets: number | null
+  }
+
+  export type TaskDocumentMinAggregateOutputType = {
+    id: string | null
+    projetId: string | null
+    tacheId: string | null
+    userId: string | null
+    dateDocument: Date | null
+    nomOriginal: string | null
+    nomStocke: string | null
+    mimeType: string | null
+    tailleOctets: number | null
+    cheminComplet: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TaskDocumentMaxAggregateOutputType = {
+    id: string | null
+    projetId: string | null
+    tacheId: string | null
+    userId: string | null
+    dateDocument: Date | null
+    nomOriginal: string | null
+    nomStocke: string | null
+    mimeType: string | null
+    tailleOctets: number | null
+    cheminComplet: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TaskDocumentCountAggregateOutputType = {
+    id: number
+    projetId: number
+    tacheId: number
+    userId: number
+    dateDocument: number
+    nomOriginal: number
+    nomStocke: number
+    mimeType: number
+    tailleOctets: number
+    cheminComplet: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TaskDocumentAvgAggregateInputType = {
+    tailleOctets?: true
+  }
+
+  export type TaskDocumentSumAggregateInputType = {
+    tailleOctets?: true
+  }
+
+  export type TaskDocumentMinAggregateInputType = {
+    id?: true
+    projetId?: true
+    tacheId?: true
+    userId?: true
+    dateDocument?: true
+    nomOriginal?: true
+    nomStocke?: true
+    mimeType?: true
+    tailleOctets?: true
+    cheminComplet?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TaskDocumentMaxAggregateInputType = {
+    id?: true
+    projetId?: true
+    tacheId?: true
+    userId?: true
+    dateDocument?: true
+    nomOriginal?: true
+    nomStocke?: true
+    mimeType?: true
+    tailleOctets?: true
+    cheminComplet?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TaskDocumentCountAggregateInputType = {
+    id?: true
+    projetId?: true
+    tacheId?: true
+    userId?: true
+    dateDocument?: true
+    nomOriginal?: true
+    nomStocke?: true
+    mimeType?: true
+    tailleOctets?: true
+    cheminComplet?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TaskDocumentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaskDocument to aggregate.
+     */
+    where?: TaskDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskDocuments to fetch.
+     */
+    orderBy?: TaskDocumentOrderByWithRelationInput | TaskDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TaskDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TaskDocuments
+    **/
+    _count?: true | TaskDocumentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TaskDocumentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TaskDocumentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TaskDocumentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TaskDocumentMaxAggregateInputType
+  }
+
+  export type GetTaskDocumentAggregateType<T extends TaskDocumentAggregateArgs> = {
+        [P in keyof T & keyof AggregateTaskDocument]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTaskDocument[P]>
+      : GetScalarType<T[P], AggregateTaskDocument[P]>
+  }
+
+
+
+
+  export type TaskDocumentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaskDocumentWhereInput
+    orderBy?: TaskDocumentOrderByWithAggregationInput | TaskDocumentOrderByWithAggregationInput[]
+    by: TaskDocumentScalarFieldEnum[] | TaskDocumentScalarFieldEnum
+    having?: TaskDocumentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TaskDocumentCountAggregateInputType | true
+    _avg?: TaskDocumentAvgAggregateInputType
+    _sum?: TaskDocumentSumAggregateInputType
+    _min?: TaskDocumentMinAggregateInputType
+    _max?: TaskDocumentMaxAggregateInputType
+  }
+
+  export type TaskDocumentGroupByOutputType = {
+    id: string
+    projetId: string
+    tacheId: string
+    userId: string
+    dateDocument: Date
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt: Date
+    updatedAt: Date
+    _count: TaskDocumentCountAggregateOutputType | null
+    _avg: TaskDocumentAvgAggregateOutputType | null
+    _sum: TaskDocumentSumAggregateOutputType | null
+    _min: TaskDocumentMinAggregateOutputType | null
+    _max: TaskDocumentMaxAggregateOutputType | null
+  }
+
+  type GetTaskDocumentGroupByPayload<T extends TaskDocumentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TaskDocumentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TaskDocumentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TaskDocumentGroupByOutputType[P]>
+            : GetScalarType<T[P], TaskDocumentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TaskDocumentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projetId?: boolean
+    tacheId?: boolean
+    userId?: boolean
+    dateDocument?: boolean
+    nomOriginal?: boolean
+    nomStocke?: boolean
+    mimeType?: boolean
+    tailleOctets?: boolean
+    cheminComplet?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    projet?: boolean | ProjectDefaultArgs<ExtArgs>
+    tache?: boolean | TaskDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taskDocument"]>
+
+  export type TaskDocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projetId?: boolean
+    tacheId?: boolean
+    userId?: boolean
+    dateDocument?: boolean
+    nomOriginal?: boolean
+    nomStocke?: boolean
+    mimeType?: boolean
+    tailleOctets?: boolean
+    cheminComplet?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    projet?: boolean | ProjectDefaultArgs<ExtArgs>
+    tache?: boolean | TaskDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taskDocument"]>
+
+  export type TaskDocumentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projetId?: boolean
+    tacheId?: boolean
+    userId?: boolean
+    dateDocument?: boolean
+    nomOriginal?: boolean
+    nomStocke?: boolean
+    mimeType?: boolean
+    tailleOctets?: boolean
+    cheminComplet?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    projet?: boolean | ProjectDefaultArgs<ExtArgs>
+    tache?: boolean | TaskDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taskDocument"]>
+
+  export type TaskDocumentSelectScalar = {
+    id?: boolean
+    projetId?: boolean
+    tacheId?: boolean
+    userId?: boolean
+    dateDocument?: boolean
+    nomOriginal?: boolean
+    nomStocke?: boolean
+    mimeType?: boolean
+    tailleOctets?: boolean
+    cheminComplet?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TaskDocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projetId" | "tacheId" | "userId" | "dateDocument" | "nomOriginal" | "nomStocke" | "mimeType" | "tailleOctets" | "cheminComplet" | "createdAt" | "updatedAt", ExtArgs["result"]["taskDocument"]>
+  export type TaskDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    projet?: boolean | ProjectDefaultArgs<ExtArgs>
+    tache?: boolean | TaskDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type TaskDocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    projet?: boolean | ProjectDefaultArgs<ExtArgs>
+    tache?: boolean | TaskDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type TaskDocumentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    projet?: boolean | ProjectDefaultArgs<ExtArgs>
+    tache?: boolean | TaskDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $TaskDocumentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TaskDocument"
+    objects: {
+      projet: Prisma.$ProjectPayload<ExtArgs>
+      tache: Prisma.$TaskPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      projetId: string
+      tacheId: string
+      userId: string
+      dateDocument: Date
+      nomOriginal: string
+      nomStocke: string
+      mimeType: string
+      tailleOctets: number
+      cheminComplet: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["taskDocument"]>
+    composites: {}
+  }
+
+  type TaskDocumentGetPayload<S extends boolean | null | undefined | TaskDocumentDefaultArgs> = $Result.GetResult<Prisma.$TaskDocumentPayload, S>
+
+  type TaskDocumentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TaskDocumentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TaskDocumentCountAggregateInputType | true
+    }
+
+  export interface TaskDocumentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TaskDocument'], meta: { name: 'TaskDocument' } }
+    /**
+     * Find zero or one TaskDocument that matches the filter.
+     * @param {TaskDocumentFindUniqueArgs} args - Arguments to find a TaskDocument
+     * @example
+     * // Get one TaskDocument
+     * const taskDocument = await prisma.taskDocument.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TaskDocumentFindUniqueArgs>(args: SelectSubset<T, TaskDocumentFindUniqueArgs<ExtArgs>>): Prisma__TaskDocumentClient<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TaskDocument that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TaskDocumentFindUniqueOrThrowArgs} args - Arguments to find a TaskDocument
+     * @example
+     * // Get one TaskDocument
+     * const taskDocument = await prisma.taskDocument.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TaskDocumentFindUniqueOrThrowArgs>(args: SelectSubset<T, TaskDocumentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TaskDocumentClient<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TaskDocument that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDocumentFindFirstArgs} args - Arguments to find a TaskDocument
+     * @example
+     * // Get one TaskDocument
+     * const taskDocument = await prisma.taskDocument.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TaskDocumentFindFirstArgs>(args?: SelectSubset<T, TaskDocumentFindFirstArgs<ExtArgs>>): Prisma__TaskDocumentClient<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TaskDocument that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDocumentFindFirstOrThrowArgs} args - Arguments to find a TaskDocument
+     * @example
+     * // Get one TaskDocument
+     * const taskDocument = await prisma.taskDocument.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TaskDocumentFindFirstOrThrowArgs>(args?: SelectSubset<T, TaskDocumentFindFirstOrThrowArgs<ExtArgs>>): Prisma__TaskDocumentClient<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TaskDocuments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDocumentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TaskDocuments
+     * const taskDocuments = await prisma.taskDocument.findMany()
+     * 
+     * // Get first 10 TaskDocuments
+     * const taskDocuments = await prisma.taskDocument.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const taskDocumentWithIdOnly = await prisma.taskDocument.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TaskDocumentFindManyArgs>(args?: SelectSubset<T, TaskDocumentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TaskDocument.
+     * @param {TaskDocumentCreateArgs} args - Arguments to create a TaskDocument.
+     * @example
+     * // Create one TaskDocument
+     * const TaskDocument = await prisma.taskDocument.create({
+     *   data: {
+     *     // ... data to create a TaskDocument
+     *   }
+     * })
+     * 
+     */
+    create<T extends TaskDocumentCreateArgs>(args: SelectSubset<T, TaskDocumentCreateArgs<ExtArgs>>): Prisma__TaskDocumentClient<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TaskDocuments.
+     * @param {TaskDocumentCreateManyArgs} args - Arguments to create many TaskDocuments.
+     * @example
+     * // Create many TaskDocuments
+     * const taskDocument = await prisma.taskDocument.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TaskDocumentCreateManyArgs>(args?: SelectSubset<T, TaskDocumentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TaskDocuments and returns the data saved in the database.
+     * @param {TaskDocumentCreateManyAndReturnArgs} args - Arguments to create many TaskDocuments.
+     * @example
+     * // Create many TaskDocuments
+     * const taskDocument = await prisma.taskDocument.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TaskDocuments and only return the `id`
+     * const taskDocumentWithIdOnly = await prisma.taskDocument.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TaskDocumentCreateManyAndReturnArgs>(args?: SelectSubset<T, TaskDocumentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TaskDocument.
+     * @param {TaskDocumentDeleteArgs} args - Arguments to delete one TaskDocument.
+     * @example
+     * // Delete one TaskDocument
+     * const TaskDocument = await prisma.taskDocument.delete({
+     *   where: {
+     *     // ... filter to delete one TaskDocument
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TaskDocumentDeleteArgs>(args: SelectSubset<T, TaskDocumentDeleteArgs<ExtArgs>>): Prisma__TaskDocumentClient<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TaskDocument.
+     * @param {TaskDocumentUpdateArgs} args - Arguments to update one TaskDocument.
+     * @example
+     * // Update one TaskDocument
+     * const taskDocument = await prisma.taskDocument.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TaskDocumentUpdateArgs>(args: SelectSubset<T, TaskDocumentUpdateArgs<ExtArgs>>): Prisma__TaskDocumentClient<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TaskDocuments.
+     * @param {TaskDocumentDeleteManyArgs} args - Arguments to filter TaskDocuments to delete.
+     * @example
+     * // Delete a few TaskDocuments
+     * const { count } = await prisma.taskDocument.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TaskDocumentDeleteManyArgs>(args?: SelectSubset<T, TaskDocumentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TaskDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDocumentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TaskDocuments
+     * const taskDocument = await prisma.taskDocument.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TaskDocumentUpdateManyArgs>(args: SelectSubset<T, TaskDocumentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TaskDocuments and returns the data updated in the database.
+     * @param {TaskDocumentUpdateManyAndReturnArgs} args - Arguments to update many TaskDocuments.
+     * @example
+     * // Update many TaskDocuments
+     * const taskDocument = await prisma.taskDocument.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TaskDocuments and only return the `id`
+     * const taskDocumentWithIdOnly = await prisma.taskDocument.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TaskDocumentUpdateManyAndReturnArgs>(args: SelectSubset<T, TaskDocumentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TaskDocument.
+     * @param {TaskDocumentUpsertArgs} args - Arguments to update or create a TaskDocument.
+     * @example
+     * // Update or create a TaskDocument
+     * const taskDocument = await prisma.taskDocument.upsert({
+     *   create: {
+     *     // ... data to create a TaskDocument
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TaskDocument we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TaskDocumentUpsertArgs>(args: SelectSubset<T, TaskDocumentUpsertArgs<ExtArgs>>): Prisma__TaskDocumentClient<$Result.GetResult<Prisma.$TaskDocumentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TaskDocuments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDocumentCountArgs} args - Arguments to filter TaskDocuments to count.
+     * @example
+     * // Count the number of TaskDocuments
+     * const count = await prisma.taskDocument.count({
+     *   where: {
+     *     // ... the filter for the TaskDocuments we want to count
+     *   }
+     * })
+    **/
+    count<T extends TaskDocumentCountArgs>(
+      args?: Subset<T, TaskDocumentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TaskDocumentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TaskDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDocumentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TaskDocumentAggregateArgs>(args: Subset<T, TaskDocumentAggregateArgs>): Prisma.PrismaPromise<GetTaskDocumentAggregateType<T>>
+
+    /**
+     * Group by TaskDocument.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaskDocumentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TaskDocumentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TaskDocumentGroupByArgs['orderBy'] }
+        : { orderBy?: TaskDocumentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TaskDocumentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTaskDocumentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TaskDocument model
+   */
+  readonly fields: TaskDocumentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TaskDocument.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TaskDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    projet<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tache<T extends TaskDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TaskDefaultArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TaskDocument model
+   */
+  interface TaskDocumentFieldRefs {
+    readonly id: FieldRef<"TaskDocument", 'String'>
+    readonly projetId: FieldRef<"TaskDocument", 'String'>
+    readonly tacheId: FieldRef<"TaskDocument", 'String'>
+    readonly userId: FieldRef<"TaskDocument", 'String'>
+    readonly dateDocument: FieldRef<"TaskDocument", 'DateTime'>
+    readonly nomOriginal: FieldRef<"TaskDocument", 'String'>
+    readonly nomStocke: FieldRef<"TaskDocument", 'String'>
+    readonly mimeType: FieldRef<"TaskDocument", 'String'>
+    readonly tailleOctets: FieldRef<"TaskDocument", 'Int'>
+    readonly cheminComplet: FieldRef<"TaskDocument", 'String'>
+    readonly createdAt: FieldRef<"TaskDocument", 'DateTime'>
+    readonly updatedAt: FieldRef<"TaskDocument", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TaskDocument findUnique
+   */
+  export type TaskDocumentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDocument to fetch.
+     */
+    where: TaskDocumentWhereUniqueInput
+  }
+
+  /**
+   * TaskDocument findUniqueOrThrow
+   */
+  export type TaskDocumentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDocument to fetch.
+     */
+    where: TaskDocumentWhereUniqueInput
+  }
+
+  /**
+   * TaskDocument findFirst
+   */
+  export type TaskDocumentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDocument to fetch.
+     */
+    where?: TaskDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskDocuments to fetch.
+     */
+    orderBy?: TaskDocumentOrderByWithRelationInput | TaskDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaskDocuments.
+     */
+    cursor?: TaskDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskDocuments.
+     */
+    distinct?: TaskDocumentScalarFieldEnum | TaskDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * TaskDocument findFirstOrThrow
+   */
+  export type TaskDocumentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDocument to fetch.
+     */
+    where?: TaskDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskDocuments to fetch.
+     */
+    orderBy?: TaskDocumentOrderByWithRelationInput | TaskDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaskDocuments.
+     */
+    cursor?: TaskDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskDocuments.
+     */
+    distinct?: TaskDocumentScalarFieldEnum | TaskDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * TaskDocument findMany
+   */
+  export type TaskDocumentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * Filter, which TaskDocuments to fetch.
+     */
+    where?: TaskDocumentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaskDocuments to fetch.
+     */
+    orderBy?: TaskDocumentOrderByWithRelationInput | TaskDocumentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TaskDocuments.
+     */
+    cursor?: TaskDocumentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaskDocuments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaskDocuments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaskDocuments.
+     */
+    distinct?: TaskDocumentScalarFieldEnum | TaskDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * TaskDocument create
+   */
+  export type TaskDocumentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TaskDocument.
+     */
+    data: XOR<TaskDocumentCreateInput, TaskDocumentUncheckedCreateInput>
+  }
+
+  /**
+   * TaskDocument createMany
+   */
+  export type TaskDocumentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TaskDocuments.
+     */
+    data: TaskDocumentCreateManyInput | TaskDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TaskDocument createManyAndReturn
+   */
+  export type TaskDocumentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to create many TaskDocuments.
+     */
+    data: TaskDocumentCreateManyInput | TaskDocumentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TaskDocument update
+   */
+  export type TaskDocumentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TaskDocument.
+     */
+    data: XOR<TaskDocumentUpdateInput, TaskDocumentUncheckedUpdateInput>
+    /**
+     * Choose, which TaskDocument to update.
+     */
+    where: TaskDocumentWhereUniqueInput
+  }
+
+  /**
+   * TaskDocument updateMany
+   */
+  export type TaskDocumentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TaskDocuments.
+     */
+    data: XOR<TaskDocumentUpdateManyMutationInput, TaskDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which TaskDocuments to update
+     */
+    where?: TaskDocumentWhereInput
+    /**
+     * Limit how many TaskDocuments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TaskDocument updateManyAndReturn
+   */
+  export type TaskDocumentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * The data used to update TaskDocuments.
+     */
+    data: XOR<TaskDocumentUpdateManyMutationInput, TaskDocumentUncheckedUpdateManyInput>
+    /**
+     * Filter which TaskDocuments to update
+     */
+    where?: TaskDocumentWhereInput
+    /**
+     * Limit how many TaskDocuments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TaskDocument upsert
+   */
+  export type TaskDocumentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TaskDocument to update in case it exists.
+     */
+    where: TaskDocumentWhereUniqueInput
+    /**
+     * In case the TaskDocument found by the `where` argument doesn't exist, create a new TaskDocument with this data.
+     */
+    create: XOR<TaskDocumentCreateInput, TaskDocumentUncheckedCreateInput>
+    /**
+     * In case the TaskDocument was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TaskDocumentUpdateInput, TaskDocumentUncheckedUpdateInput>
+  }
+
+  /**
+   * TaskDocument delete
+   */
+  export type TaskDocumentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
+    /**
+     * Filter which TaskDocument to delete.
+     */
+    where: TaskDocumentWhereUniqueInput
+  }
+
+  /**
+   * TaskDocument deleteMany
+   */
+  export type TaskDocumentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaskDocuments to delete
+     */
+    where?: TaskDocumentWhereInput
+    /**
+     * Limit how many TaskDocuments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TaskDocument without action
+   */
+  export type TaskDocumentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskDocument
+     */
+    select?: TaskDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskDocument
+     */
+    omit?: TaskDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskDocumentInclude<ExtArgs> | null
   }
 
 
@@ -22623,6 +25133,9 @@ export namespace Prisma {
     projetId: 'projetId',
     tacheId: 'tacheId',
     dureeHeures: 'dureeHeures',
+    heureDebut: 'heureDebut',
+    heureFin: 'heureFin',
+    enCours: 'enCours',
     estFacturable: 'estFacturable',
     commentaire: 'commentaire',
     statut: 'statut',
@@ -22632,6 +25145,33 @@ export namespace Prisma {
   };
 
   export type TimeEntryScalarFieldEnum = (typeof TimeEntryScalarFieldEnum)[keyof typeof TimeEntryScalarFieldEnum]
+
+
+  export const AppSettingScalarFieldEnum: {
+    key: 'key',
+    value: 'value',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AppSettingScalarFieldEnum = (typeof AppSettingScalarFieldEnum)[keyof typeof AppSettingScalarFieldEnum]
+
+
+  export const TaskDocumentScalarFieldEnum: {
+    id: 'id',
+    projetId: 'projetId',
+    tacheId: 'tacheId',
+    userId: 'userId',
+    dateDocument: 'dateDocument',
+    nomOriginal: 'nomOriginal',
+    nomStocke: 'nomStocke',
+    mimeType: 'mimeType',
+    tailleOctets: 'tailleOctets',
+    cheminComplet: 'cheminComplet',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TaskDocumentScalarFieldEnum = (typeof TaskDocumentScalarFieldEnum)[keyof typeof TaskDocumentScalarFieldEnum]
 
 
   export const InvoiceScalarFieldEnum: {
@@ -22973,6 +25513,7 @@ export namespace Prisma {
     transactions?: TransactionListRelationFilter
     timeEntries?: TimeEntryListRelationFilter
     taskNotes?: TaskNoteListRelationFilter
+    taskDocuments?: TaskDocumentListRelationFilter
     passwordChangeHistory?: PasswordChangeHistoryListRelationFilter
   }
 
@@ -22996,6 +25537,7 @@ export namespace Prisma {
     transactions?: TransactionOrderByRelationAggregateInput
     timeEntries?: TimeEntryOrderByRelationAggregateInput
     taskNotes?: TaskNoteOrderByRelationAggregateInput
+    taskDocuments?: TaskDocumentOrderByRelationAggregateInput
     passwordChangeHistory?: PasswordChangeHistoryOrderByRelationAggregateInput
   }
 
@@ -23022,6 +25564,7 @@ export namespace Prisma {
     transactions?: TransactionListRelationFilter
     timeEntries?: TimeEntryListRelationFilter
     taskNotes?: TaskNoteListRelationFilter
+    taskDocuments?: TaskDocumentListRelationFilter
     passwordChangeHistory?: PasswordChangeHistoryListRelationFilter
   }, "id" | "username" | "email">
 
@@ -23311,6 +25854,7 @@ export namespace Prisma {
     client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
     tasks?: TaskListRelationFilter
     timeEntries?: TimeEntryListRelationFilter
+    taskDocuments?: TaskDocumentListRelationFilter
     invoiceLines?: InvoiceLineListRelationFilter
     bankHours?: BankHourListRelationFilter
     contrat?: XOR<ContratNullableScalarRelationFilter, ContratWhereInput> | null
@@ -23342,6 +25886,7 @@ export namespace Prisma {
     client?: ClientOrderByWithRelationInput
     tasks?: TaskOrderByRelationAggregateInput
     timeEntries?: TimeEntryOrderByRelationAggregateInput
+    taskDocuments?: TaskDocumentOrderByRelationAggregateInput
     invoiceLines?: InvoiceLineOrderByRelationAggregateInput
     bankHours?: BankHourOrderByRelationAggregateInput
     contrat?: ContratOrderByWithRelationInput
@@ -23376,6 +25921,7 @@ export namespace Prisma {
     client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
     tasks?: TaskListRelationFilter
     timeEntries?: TimeEntryListRelationFilter
+    taskDocuments?: TaskDocumentListRelationFilter
     invoiceLines?: InvoiceLineListRelationFilter
     bankHours?: BankHourListRelationFilter
     contrat?: XOR<ContratNullableScalarRelationFilter, ContratWhereInput> | null
@@ -23458,6 +26004,7 @@ export namespace Prisma {
     projet?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     timeEntries?: TimeEntryListRelationFilter
     notes?: TaskNoteListRelationFilter
+    documents?: TaskDocumentListRelationFilter
   }
 
   export type TaskOrderByWithRelationInput = {
@@ -23476,6 +26023,7 @@ export namespace Prisma {
     projet?: ProjectOrderByWithRelationInput
     timeEntries?: TimeEntryOrderByRelationAggregateInput
     notes?: TaskNoteOrderByRelationAggregateInput
+    documents?: TaskDocumentOrderByRelationAggregateInput
   }
 
   export type TaskWhereUniqueInput = Prisma.AtLeast<{
@@ -23497,6 +26045,7 @@ export namespace Prisma {
     projet?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     timeEntries?: TimeEntryListRelationFilter
     notes?: TaskNoteListRelationFilter
+    documents?: TaskDocumentListRelationFilter
   }, "id">
 
   export type TaskOrderByWithAggregationInput = {
@@ -23608,6 +26157,9 @@ export namespace Prisma {
     projetId?: StringFilter<"TimeEntry"> | string
     tacheId?: StringNullableFilter<"TimeEntry"> | string | null
     dureeHeures?: FloatFilter<"TimeEntry"> | number
+    heureDebut?: DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+    heureFin?: DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+    enCours?: BoolFilter<"TimeEntry"> | boolean
     estFacturable?: BoolFilter<"TimeEntry"> | boolean
     commentaire?: StringNullableFilter<"TimeEntry"> | string | null
     statut?: StringFilter<"TimeEntry"> | string
@@ -23628,6 +26180,9 @@ export namespace Prisma {
     projetId?: SortOrder
     tacheId?: SortOrderInput | SortOrder
     dureeHeures?: SortOrder
+    heureDebut?: SortOrderInput | SortOrder
+    heureFin?: SortOrderInput | SortOrder
+    enCours?: SortOrder
     estFacturable?: SortOrder
     commentaire?: SortOrderInput | SortOrder
     statut?: SortOrder
@@ -23651,6 +26206,9 @@ export namespace Prisma {
     projetId?: StringFilter<"TimeEntry"> | string
     tacheId?: StringNullableFilter<"TimeEntry"> | string | null
     dureeHeures?: FloatFilter<"TimeEntry"> | number
+    heureDebut?: DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+    heureFin?: DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+    enCours?: BoolFilter<"TimeEntry"> | boolean
     estFacturable?: BoolFilter<"TimeEntry"> | boolean
     commentaire?: StringNullableFilter<"TimeEntry"> | string | null
     statut?: StringFilter<"TimeEntry"> | string
@@ -23671,6 +26229,9 @@ export namespace Prisma {
     projetId?: SortOrder
     tacheId?: SortOrderInput | SortOrder
     dureeHeures?: SortOrder
+    heureDebut?: SortOrderInput | SortOrder
+    heureFin?: SortOrderInput | SortOrder
+    enCours?: SortOrder
     estFacturable?: SortOrder
     commentaire?: SortOrderInput | SortOrder
     statut?: SortOrder
@@ -23694,12 +26255,155 @@ export namespace Prisma {
     projetId?: StringWithAggregatesFilter<"TimeEntry"> | string
     tacheId?: StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
     dureeHeures?: FloatWithAggregatesFilter<"TimeEntry"> | number
+    heureDebut?: DateTimeNullableWithAggregatesFilter<"TimeEntry"> | Date | string | null
+    heureFin?: DateTimeNullableWithAggregatesFilter<"TimeEntry"> | Date | string | null
+    enCours?: BoolWithAggregatesFilter<"TimeEntry"> | boolean
     estFacturable?: BoolWithAggregatesFilter<"TimeEntry"> | boolean
     commentaire?: StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
     statut?: StringWithAggregatesFilter<"TimeEntry"> | string
     bankHourId?: StringNullableWithAggregatesFilter<"TimeEntry"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"TimeEntry"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TimeEntry"> | Date | string
+  }
+
+  export type AppSettingWhereInput = {
+    AND?: AppSettingWhereInput | AppSettingWhereInput[]
+    OR?: AppSettingWhereInput[]
+    NOT?: AppSettingWhereInput | AppSettingWhereInput[]
+    key?: StringFilter<"AppSetting"> | string
+    value?: StringFilter<"AppSetting"> | string
+    updatedAt?: DateTimeFilter<"AppSetting"> | Date | string
+  }
+
+  export type AppSettingOrderByWithRelationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingWhereUniqueInput = Prisma.AtLeast<{
+    key?: string
+    AND?: AppSettingWhereInput | AppSettingWhereInput[]
+    OR?: AppSettingWhereInput[]
+    NOT?: AppSettingWhereInput | AppSettingWhereInput[]
+    value?: StringFilter<"AppSetting"> | string
+    updatedAt?: DateTimeFilter<"AppSetting"> | Date | string
+  }, "key">
+
+  export type AppSettingOrderByWithAggregationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AppSettingCountOrderByAggregateInput
+    _max?: AppSettingMaxOrderByAggregateInput
+    _min?: AppSettingMinOrderByAggregateInput
+  }
+
+  export type AppSettingScalarWhereWithAggregatesInput = {
+    AND?: AppSettingScalarWhereWithAggregatesInput | AppSettingScalarWhereWithAggregatesInput[]
+    OR?: AppSettingScalarWhereWithAggregatesInput[]
+    NOT?: AppSettingScalarWhereWithAggregatesInput | AppSettingScalarWhereWithAggregatesInput[]
+    key?: StringWithAggregatesFilter<"AppSetting"> | string
+    value?: StringWithAggregatesFilter<"AppSetting"> | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AppSetting"> | Date | string
+  }
+
+  export type TaskDocumentWhereInput = {
+    AND?: TaskDocumentWhereInput | TaskDocumentWhereInput[]
+    OR?: TaskDocumentWhereInput[]
+    NOT?: TaskDocumentWhereInput | TaskDocumentWhereInput[]
+    id?: StringFilter<"TaskDocument"> | string
+    projetId?: StringFilter<"TaskDocument"> | string
+    tacheId?: StringFilter<"TaskDocument"> | string
+    userId?: StringFilter<"TaskDocument"> | string
+    dateDocument?: DateTimeFilter<"TaskDocument"> | Date | string
+    nomOriginal?: StringFilter<"TaskDocument"> | string
+    nomStocke?: StringFilter<"TaskDocument"> | string
+    mimeType?: StringFilter<"TaskDocument"> | string
+    tailleOctets?: IntFilter<"TaskDocument"> | number
+    cheminComplet?: StringFilter<"TaskDocument"> | string
+    createdAt?: DateTimeFilter<"TaskDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"TaskDocument"> | Date | string
+    projet?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    tache?: XOR<TaskScalarRelationFilter, TaskWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type TaskDocumentOrderByWithRelationInput = {
+    id?: SortOrder
+    projetId?: SortOrder
+    tacheId?: SortOrder
+    userId?: SortOrder
+    dateDocument?: SortOrder
+    nomOriginal?: SortOrder
+    nomStocke?: SortOrder
+    mimeType?: SortOrder
+    tailleOctets?: SortOrder
+    cheminComplet?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    projet?: ProjectOrderByWithRelationInput
+    tache?: TaskOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type TaskDocumentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TaskDocumentWhereInput | TaskDocumentWhereInput[]
+    OR?: TaskDocumentWhereInput[]
+    NOT?: TaskDocumentWhereInput | TaskDocumentWhereInput[]
+    projetId?: StringFilter<"TaskDocument"> | string
+    tacheId?: StringFilter<"TaskDocument"> | string
+    userId?: StringFilter<"TaskDocument"> | string
+    dateDocument?: DateTimeFilter<"TaskDocument"> | Date | string
+    nomOriginal?: StringFilter<"TaskDocument"> | string
+    nomStocke?: StringFilter<"TaskDocument"> | string
+    mimeType?: StringFilter<"TaskDocument"> | string
+    tailleOctets?: IntFilter<"TaskDocument"> | number
+    cheminComplet?: StringFilter<"TaskDocument"> | string
+    createdAt?: DateTimeFilter<"TaskDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"TaskDocument"> | Date | string
+    projet?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    tache?: XOR<TaskScalarRelationFilter, TaskWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type TaskDocumentOrderByWithAggregationInput = {
+    id?: SortOrder
+    projetId?: SortOrder
+    tacheId?: SortOrder
+    userId?: SortOrder
+    dateDocument?: SortOrder
+    nomOriginal?: SortOrder
+    nomStocke?: SortOrder
+    mimeType?: SortOrder
+    tailleOctets?: SortOrder
+    cheminComplet?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TaskDocumentCountOrderByAggregateInput
+    _avg?: TaskDocumentAvgOrderByAggregateInput
+    _max?: TaskDocumentMaxOrderByAggregateInput
+    _min?: TaskDocumentMinOrderByAggregateInput
+    _sum?: TaskDocumentSumOrderByAggregateInput
+  }
+
+  export type TaskDocumentScalarWhereWithAggregatesInput = {
+    AND?: TaskDocumentScalarWhereWithAggregatesInput | TaskDocumentScalarWhereWithAggregatesInput[]
+    OR?: TaskDocumentScalarWhereWithAggregatesInput[]
+    NOT?: TaskDocumentScalarWhereWithAggregatesInput | TaskDocumentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TaskDocument"> | string
+    projetId?: StringWithAggregatesFilter<"TaskDocument"> | string
+    tacheId?: StringWithAggregatesFilter<"TaskDocument"> | string
+    userId?: StringWithAggregatesFilter<"TaskDocument"> | string
+    dateDocument?: DateTimeWithAggregatesFilter<"TaskDocument"> | Date | string
+    nomOriginal?: StringWithAggregatesFilter<"TaskDocument"> | string
+    nomStocke?: StringWithAggregatesFilter<"TaskDocument"> | string
+    mimeType?: StringWithAggregatesFilter<"TaskDocument"> | string
+    tailleOctets?: IntWithAggregatesFilter<"TaskDocument"> | number
+    cheminComplet?: StringWithAggregatesFilter<"TaskDocument"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"TaskDocument"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TaskDocument"> | Date | string
   }
 
   export type InvoiceWhereInput = {
@@ -24509,6 +27213,7 @@ export namespace Prisma {
     transactions?: TransactionCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
@@ -24531,6 +27236,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -24553,6 +27259,7 @@ export namespace Prisma {
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
@@ -24575,6 +27282,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -24916,6 +27624,7 @@ export namespace Prisma {
     client: ClientCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineCreateNestedManyWithoutProjetInput
     bankHours?: BankHourCreateNestedManyWithoutProjetInput
     contrat?: ContratCreateNestedOneWithoutProjectsInput
@@ -24946,6 +27655,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineUncheckedCreateNestedManyWithoutProjetInput
     bankHours?: BankHourUncheckedCreateNestedManyWithoutProjetInput
   }
@@ -24974,6 +27684,7 @@ export namespace Prisma {
     client?: ClientUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUpdateManyWithoutProjetNestedInput
     contrat?: ContratUpdateOneWithoutProjectsNestedInput
@@ -25004,6 +27715,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUncheckedUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUncheckedUpdateManyWithoutProjetNestedInput
   }
@@ -25096,6 +27808,7 @@ export namespace Prisma {
     projet: ProjectCreateNestedOneWithoutTasksInput
     timeEntries?: TimeEntryCreateNestedManyWithoutTacheInput
     notes?: TaskNoteCreateNestedManyWithoutTacheInput
+    documents?: TaskDocumentCreateNestedManyWithoutTacheInput
   }
 
   export type TaskUncheckedCreateInput = {
@@ -25113,6 +27826,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutTacheInput
     notes?: TaskNoteUncheckedCreateNestedManyWithoutTacheInput
+    documents?: TaskDocumentUncheckedCreateNestedManyWithoutTacheInput
   }
 
   export type TaskUpdateInput = {
@@ -25130,6 +27844,7 @@ export namespace Prisma {
     projet?: ProjectUpdateOneRequiredWithoutTasksNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutTacheNestedInput
     notes?: TaskNoteUpdateManyWithoutTacheNestedInput
+    documents?: TaskDocumentUpdateManyWithoutTacheNestedInput
   }
 
   export type TaskUncheckedUpdateInput = {
@@ -25147,6 +27862,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutTacheNestedInput
     notes?: TaskNoteUncheckedUpdateManyWithoutTacheNestedInput
+    documents?: TaskDocumentUncheckedUpdateManyWithoutTacheNestedInput
   }
 
   export type TaskCreateManyInput = {
@@ -25258,6 +27974,9 @@ export namespace Prisma {
     id?: string
     date: Date | string
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -25277,6 +27996,9 @@ export namespace Prisma {
     projetId: string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -25290,6 +28012,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -25309,6 +28034,9 @@ export namespace Prisma {
     projetId?: StringFieldUpdateOperationsInput | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -25325,6 +28053,9 @@ export namespace Prisma {
     projetId: string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -25337,6 +28068,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -25351,10 +28085,157 @@ export namespace Prisma {
     projetId?: StringFieldUpdateOperationsInput | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
     bankHourId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingCreateInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUncheckedCreateInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingCreateManyInput = {
+    key: string
+    value: string
+    updatedAt?: Date | string
+  }
+
+  export type AppSettingUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppSettingUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentCreateInput = {
+    id?: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    projet: ProjectCreateNestedOneWithoutTaskDocumentsInput
+    tache: TaskCreateNestedOneWithoutDocumentsInput
+    user: UserCreateNestedOneWithoutTaskDocumentsInput
+  }
+
+  export type TaskDocumentUncheckedCreateInput = {
+    id?: string
+    projetId: string
+    tacheId: string
+    userId: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskDocumentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projet?: ProjectUpdateOneRequiredWithoutTaskDocumentsNestedInput
+    tache?: TaskUpdateOneRequiredWithoutDocumentsNestedInput
+    user?: UserUpdateOneRequiredWithoutTaskDocumentsNestedInput
+  }
+
+  export type TaskDocumentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projetId?: StringFieldUpdateOperationsInput | string
+    tacheId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentCreateManyInput = {
+    id?: string
+    projetId: string
+    tacheId: string
+    userId: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskDocumentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projetId?: StringFieldUpdateOperationsInput | string
+    tacheId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -26324,6 +29205,12 @@ export namespace Prisma {
     none?: TaskNoteWhereInput
   }
 
+  export type TaskDocumentListRelationFilter = {
+    every?: TaskDocumentWhereInput
+    some?: TaskDocumentWhereInput
+    none?: TaskDocumentWhereInput
+  }
+
   export type PasswordChangeHistoryListRelationFilter = {
     every?: PasswordChangeHistoryWhereInput
     some?: PasswordChangeHistoryWhereInput
@@ -26339,6 +29226,10 @@ export namespace Prisma {
   }
 
   export type TaskNoteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TaskDocumentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -26945,6 +29836,9 @@ export namespace Prisma {
     projetId?: SortOrder
     tacheId?: SortOrder
     dureeHeures?: SortOrder
+    heureDebut?: SortOrder
+    heureFin?: SortOrder
+    enCours?: SortOrder
     estFacturable?: SortOrder
     commentaire?: SortOrder
     statut?: SortOrder
@@ -26964,6 +29858,9 @@ export namespace Prisma {
     projetId?: SortOrder
     tacheId?: SortOrder
     dureeHeures?: SortOrder
+    heureDebut?: SortOrder
+    heureFin?: SortOrder
+    enCours?: SortOrder
     estFacturable?: SortOrder
     commentaire?: SortOrder
     statut?: SortOrder
@@ -26979,6 +29876,9 @@ export namespace Prisma {
     projetId?: SortOrder
     tacheId?: SortOrder
     dureeHeures?: SortOrder
+    heureDebut?: SortOrder
+    heureFin?: SortOrder
+    enCours?: SortOrder
     estFacturable?: SortOrder
     commentaire?: SortOrder
     statut?: SortOrder
@@ -26989,6 +29889,77 @@ export namespace Prisma {
 
   export type TimeEntrySumOrderByAggregateInput = {
     dureeHeures?: SortOrder
+  }
+
+  export type AppSettingCountOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingMaxOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppSettingMinOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskDocumentCountOrderByAggregateInput = {
+    id?: SortOrder
+    projetId?: SortOrder
+    tacheId?: SortOrder
+    userId?: SortOrder
+    dateDocument?: SortOrder
+    nomOriginal?: SortOrder
+    nomStocke?: SortOrder
+    mimeType?: SortOrder
+    tailleOctets?: SortOrder
+    cheminComplet?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskDocumentAvgOrderByAggregateInput = {
+    tailleOctets?: SortOrder
+  }
+
+  export type TaskDocumentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    projetId?: SortOrder
+    tacheId?: SortOrder
+    userId?: SortOrder
+    dateDocument?: SortOrder
+    nomOriginal?: SortOrder
+    nomStocke?: SortOrder
+    mimeType?: SortOrder
+    tailleOctets?: SortOrder
+    cheminComplet?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskDocumentMinOrderByAggregateInput = {
+    id?: SortOrder
+    projetId?: SortOrder
+    tacheId?: SortOrder
+    userId?: SortOrder
+    dateDocument?: SortOrder
+    nomOriginal?: SortOrder
+    nomStocke?: SortOrder
+    mimeType?: SortOrder
+    tailleOctets?: SortOrder
+    cheminComplet?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TaskDocumentSumOrderByAggregateInput = {
+    tailleOctets?: SortOrder
   }
 
   export type InvoiceCountOrderByAggregateInput = {
@@ -27518,6 +30489,13 @@ export namespace Prisma {
     connect?: TaskNoteWhereUniqueInput | TaskNoteWhereUniqueInput[]
   }
 
+  export type TaskDocumentCreateNestedManyWithoutUserInput = {
+    create?: XOR<TaskDocumentCreateWithoutUserInput, TaskDocumentUncheckedCreateWithoutUserInput> | TaskDocumentCreateWithoutUserInput[] | TaskDocumentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutUserInput | TaskDocumentCreateOrConnectWithoutUserInput[]
+    createMany?: TaskDocumentCreateManyUserInputEnvelope
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+  }
+
   export type PasswordChangeHistoryCreateNestedManyWithoutUserInput = {
     create?: XOR<PasswordChangeHistoryCreateWithoutUserInput, PasswordChangeHistoryUncheckedCreateWithoutUserInput> | PasswordChangeHistoryCreateWithoutUserInput[] | PasswordChangeHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: PasswordChangeHistoryCreateOrConnectWithoutUserInput | PasswordChangeHistoryCreateOrConnectWithoutUserInput[]
@@ -27544,6 +30522,13 @@ export namespace Prisma {
     connectOrCreate?: TaskNoteCreateOrConnectWithoutUserInput | TaskNoteCreateOrConnectWithoutUserInput[]
     createMany?: TaskNoteCreateManyUserInputEnvelope
     connect?: TaskNoteWhereUniqueInput | TaskNoteWhereUniqueInput[]
+  }
+
+  export type TaskDocumentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<TaskDocumentCreateWithoutUserInput, TaskDocumentUncheckedCreateWithoutUserInput> | TaskDocumentCreateWithoutUserInput[] | TaskDocumentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutUserInput | TaskDocumentCreateOrConnectWithoutUserInput[]
+    createMany?: TaskDocumentCreateManyUserInputEnvelope
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
   }
 
   export type PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput = {
@@ -27613,6 +30598,20 @@ export namespace Prisma {
     deleteMany?: TaskNoteScalarWhereInput | TaskNoteScalarWhereInput[]
   }
 
+  export type TaskDocumentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<TaskDocumentCreateWithoutUserInput, TaskDocumentUncheckedCreateWithoutUserInput> | TaskDocumentCreateWithoutUserInput[] | TaskDocumentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutUserInput | TaskDocumentCreateOrConnectWithoutUserInput[]
+    upsert?: TaskDocumentUpsertWithWhereUniqueWithoutUserInput | TaskDocumentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: TaskDocumentCreateManyUserInputEnvelope
+    set?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    disconnect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    delete?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    update?: TaskDocumentUpdateWithWhereUniqueWithoutUserInput | TaskDocumentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: TaskDocumentUpdateManyWithWhereWithoutUserInput | TaskDocumentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: TaskDocumentScalarWhereInput | TaskDocumentScalarWhereInput[]
+  }
+
   export type PasswordChangeHistoryUpdateManyWithoutUserNestedInput = {
     create?: XOR<PasswordChangeHistoryCreateWithoutUserInput, PasswordChangeHistoryUncheckedCreateWithoutUserInput> | PasswordChangeHistoryCreateWithoutUserInput[] | PasswordChangeHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: PasswordChangeHistoryCreateOrConnectWithoutUserInput | PasswordChangeHistoryCreateOrConnectWithoutUserInput[]
@@ -27667,6 +30666,20 @@ export namespace Prisma {
     update?: TaskNoteUpdateWithWhereUniqueWithoutUserInput | TaskNoteUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: TaskNoteUpdateManyWithWhereWithoutUserInput | TaskNoteUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: TaskNoteScalarWhereInput | TaskNoteScalarWhereInput[]
+  }
+
+  export type TaskDocumentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<TaskDocumentCreateWithoutUserInput, TaskDocumentUncheckedCreateWithoutUserInput> | TaskDocumentCreateWithoutUserInput[] | TaskDocumentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutUserInput | TaskDocumentCreateOrConnectWithoutUserInput[]
+    upsert?: TaskDocumentUpsertWithWhereUniqueWithoutUserInput | TaskDocumentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: TaskDocumentCreateManyUserInputEnvelope
+    set?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    disconnect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    delete?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    update?: TaskDocumentUpdateWithWhereUniqueWithoutUserInput | TaskDocumentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: TaskDocumentUpdateManyWithWhereWithoutUserInput | TaskDocumentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: TaskDocumentScalarWhereInput | TaskDocumentScalarWhereInput[]
   }
 
   export type PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput = {
@@ -27969,6 +30982,13 @@ export namespace Prisma {
     connect?: TimeEntryWhereUniqueInput | TimeEntryWhereUniqueInput[]
   }
 
+  export type TaskDocumentCreateNestedManyWithoutProjetInput = {
+    create?: XOR<TaskDocumentCreateWithoutProjetInput, TaskDocumentUncheckedCreateWithoutProjetInput> | TaskDocumentCreateWithoutProjetInput[] | TaskDocumentUncheckedCreateWithoutProjetInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutProjetInput | TaskDocumentCreateOrConnectWithoutProjetInput[]
+    createMany?: TaskDocumentCreateManyProjetInputEnvelope
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+  }
+
   export type InvoiceLineCreateNestedManyWithoutProjetInput = {
     create?: XOR<InvoiceLineCreateWithoutProjetInput, InvoiceLineUncheckedCreateWithoutProjetInput> | InvoiceLineCreateWithoutProjetInput[] | InvoiceLineUncheckedCreateWithoutProjetInput[]
     connectOrCreate?: InvoiceLineCreateOrConnectWithoutProjetInput | InvoiceLineCreateOrConnectWithoutProjetInput[]
@@ -28001,6 +31021,13 @@ export namespace Prisma {
     connectOrCreate?: TimeEntryCreateOrConnectWithoutProjetInput | TimeEntryCreateOrConnectWithoutProjetInput[]
     createMany?: TimeEntryCreateManyProjetInputEnvelope
     connect?: TimeEntryWhereUniqueInput | TimeEntryWhereUniqueInput[]
+  }
+
+  export type TaskDocumentUncheckedCreateNestedManyWithoutProjetInput = {
+    create?: XOR<TaskDocumentCreateWithoutProjetInput, TaskDocumentUncheckedCreateWithoutProjetInput> | TaskDocumentCreateWithoutProjetInput[] | TaskDocumentUncheckedCreateWithoutProjetInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutProjetInput | TaskDocumentCreateOrConnectWithoutProjetInput[]
+    createMany?: TaskDocumentCreateManyProjetInputEnvelope
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
   }
 
   export type InvoiceLineUncheckedCreateNestedManyWithoutProjetInput = {
@@ -28077,6 +31104,20 @@ export namespace Prisma {
     deleteMany?: TimeEntryScalarWhereInput | TimeEntryScalarWhereInput[]
   }
 
+  export type TaskDocumentUpdateManyWithoutProjetNestedInput = {
+    create?: XOR<TaskDocumentCreateWithoutProjetInput, TaskDocumentUncheckedCreateWithoutProjetInput> | TaskDocumentCreateWithoutProjetInput[] | TaskDocumentUncheckedCreateWithoutProjetInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutProjetInput | TaskDocumentCreateOrConnectWithoutProjetInput[]
+    upsert?: TaskDocumentUpsertWithWhereUniqueWithoutProjetInput | TaskDocumentUpsertWithWhereUniqueWithoutProjetInput[]
+    createMany?: TaskDocumentCreateManyProjetInputEnvelope
+    set?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    disconnect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    delete?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    update?: TaskDocumentUpdateWithWhereUniqueWithoutProjetInput | TaskDocumentUpdateWithWhereUniqueWithoutProjetInput[]
+    updateMany?: TaskDocumentUpdateManyWithWhereWithoutProjetInput | TaskDocumentUpdateManyWithWhereWithoutProjetInput[]
+    deleteMany?: TaskDocumentScalarWhereInput | TaskDocumentScalarWhereInput[]
+  }
+
   export type InvoiceLineUpdateManyWithoutProjetNestedInput = {
     create?: XOR<InvoiceLineCreateWithoutProjetInput, InvoiceLineUncheckedCreateWithoutProjetInput> | InvoiceLineCreateWithoutProjetInput[] | InvoiceLineUncheckedCreateWithoutProjetInput[]
     connectOrCreate?: InvoiceLineCreateOrConnectWithoutProjetInput | InvoiceLineCreateOrConnectWithoutProjetInput[]
@@ -28143,6 +31184,20 @@ export namespace Prisma {
     deleteMany?: TimeEntryScalarWhereInput | TimeEntryScalarWhereInput[]
   }
 
+  export type TaskDocumentUncheckedUpdateManyWithoutProjetNestedInput = {
+    create?: XOR<TaskDocumentCreateWithoutProjetInput, TaskDocumentUncheckedCreateWithoutProjetInput> | TaskDocumentCreateWithoutProjetInput[] | TaskDocumentUncheckedCreateWithoutProjetInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutProjetInput | TaskDocumentCreateOrConnectWithoutProjetInput[]
+    upsert?: TaskDocumentUpsertWithWhereUniqueWithoutProjetInput | TaskDocumentUpsertWithWhereUniqueWithoutProjetInput[]
+    createMany?: TaskDocumentCreateManyProjetInputEnvelope
+    set?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    disconnect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    delete?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    update?: TaskDocumentUpdateWithWhereUniqueWithoutProjetInput | TaskDocumentUpdateWithWhereUniqueWithoutProjetInput[]
+    updateMany?: TaskDocumentUpdateManyWithWhereWithoutProjetInput | TaskDocumentUpdateManyWithWhereWithoutProjetInput[]
+    deleteMany?: TaskDocumentScalarWhereInput | TaskDocumentScalarWhereInput[]
+  }
+
   export type InvoiceLineUncheckedUpdateManyWithoutProjetNestedInput = {
     create?: XOR<InvoiceLineCreateWithoutProjetInput, InvoiceLineUncheckedCreateWithoutProjetInput> | InvoiceLineCreateWithoutProjetInput[] | InvoiceLineUncheckedCreateWithoutProjetInput[]
     connectOrCreate?: InvoiceLineCreateOrConnectWithoutProjetInput | InvoiceLineCreateOrConnectWithoutProjetInput[]
@@ -28191,6 +31246,13 @@ export namespace Prisma {
     connect?: TaskNoteWhereUniqueInput | TaskNoteWhereUniqueInput[]
   }
 
+  export type TaskDocumentCreateNestedManyWithoutTacheInput = {
+    create?: XOR<TaskDocumentCreateWithoutTacheInput, TaskDocumentUncheckedCreateWithoutTacheInput> | TaskDocumentCreateWithoutTacheInput[] | TaskDocumentUncheckedCreateWithoutTacheInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutTacheInput | TaskDocumentCreateOrConnectWithoutTacheInput[]
+    createMany?: TaskDocumentCreateManyTacheInputEnvelope
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+  }
+
   export type TimeEntryUncheckedCreateNestedManyWithoutTacheInput = {
     create?: XOR<TimeEntryCreateWithoutTacheInput, TimeEntryUncheckedCreateWithoutTacheInput> | TimeEntryCreateWithoutTacheInput[] | TimeEntryUncheckedCreateWithoutTacheInput[]
     connectOrCreate?: TimeEntryCreateOrConnectWithoutTacheInput | TimeEntryCreateOrConnectWithoutTacheInput[]
@@ -28203,6 +31265,13 @@ export namespace Prisma {
     connectOrCreate?: TaskNoteCreateOrConnectWithoutTacheInput | TaskNoteCreateOrConnectWithoutTacheInput[]
     createMany?: TaskNoteCreateManyTacheInputEnvelope
     connect?: TaskNoteWhereUniqueInput | TaskNoteWhereUniqueInput[]
+  }
+
+  export type TaskDocumentUncheckedCreateNestedManyWithoutTacheInput = {
+    create?: XOR<TaskDocumentCreateWithoutTacheInput, TaskDocumentUncheckedCreateWithoutTacheInput> | TaskDocumentCreateWithoutTacheInput[] | TaskDocumentUncheckedCreateWithoutTacheInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutTacheInput | TaskDocumentCreateOrConnectWithoutTacheInput[]
+    createMany?: TaskDocumentCreateManyTacheInputEnvelope
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
   }
 
   export type ProjectUpdateOneRequiredWithoutTasksNestedInput = {
@@ -28241,6 +31310,20 @@ export namespace Prisma {
     deleteMany?: TaskNoteScalarWhereInput | TaskNoteScalarWhereInput[]
   }
 
+  export type TaskDocumentUpdateManyWithoutTacheNestedInput = {
+    create?: XOR<TaskDocumentCreateWithoutTacheInput, TaskDocumentUncheckedCreateWithoutTacheInput> | TaskDocumentCreateWithoutTacheInput[] | TaskDocumentUncheckedCreateWithoutTacheInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutTacheInput | TaskDocumentCreateOrConnectWithoutTacheInput[]
+    upsert?: TaskDocumentUpsertWithWhereUniqueWithoutTacheInput | TaskDocumentUpsertWithWhereUniqueWithoutTacheInput[]
+    createMany?: TaskDocumentCreateManyTacheInputEnvelope
+    set?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    disconnect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    delete?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    update?: TaskDocumentUpdateWithWhereUniqueWithoutTacheInput | TaskDocumentUpdateWithWhereUniqueWithoutTacheInput[]
+    updateMany?: TaskDocumentUpdateManyWithWhereWithoutTacheInput | TaskDocumentUpdateManyWithWhereWithoutTacheInput[]
+    deleteMany?: TaskDocumentScalarWhereInput | TaskDocumentScalarWhereInput[]
+  }
+
   export type TimeEntryUncheckedUpdateManyWithoutTacheNestedInput = {
     create?: XOR<TimeEntryCreateWithoutTacheInput, TimeEntryUncheckedCreateWithoutTacheInput> | TimeEntryCreateWithoutTacheInput[] | TimeEntryUncheckedCreateWithoutTacheInput[]
     connectOrCreate?: TimeEntryCreateOrConnectWithoutTacheInput | TimeEntryCreateOrConnectWithoutTacheInput[]
@@ -28267,6 +31350,20 @@ export namespace Prisma {
     update?: TaskNoteUpdateWithWhereUniqueWithoutTacheInput | TaskNoteUpdateWithWhereUniqueWithoutTacheInput[]
     updateMany?: TaskNoteUpdateManyWithWhereWithoutTacheInput | TaskNoteUpdateManyWithWhereWithoutTacheInput[]
     deleteMany?: TaskNoteScalarWhereInput | TaskNoteScalarWhereInput[]
+  }
+
+  export type TaskDocumentUncheckedUpdateManyWithoutTacheNestedInput = {
+    create?: XOR<TaskDocumentCreateWithoutTacheInput, TaskDocumentUncheckedCreateWithoutTacheInput> | TaskDocumentCreateWithoutTacheInput[] | TaskDocumentUncheckedCreateWithoutTacheInput[]
+    connectOrCreate?: TaskDocumentCreateOrConnectWithoutTacheInput | TaskDocumentCreateOrConnectWithoutTacheInput[]
+    upsert?: TaskDocumentUpsertWithWhereUniqueWithoutTacheInput | TaskDocumentUpsertWithWhereUniqueWithoutTacheInput[]
+    createMany?: TaskDocumentCreateManyTacheInputEnvelope
+    set?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    disconnect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    delete?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    connect?: TaskDocumentWhereUniqueInput | TaskDocumentWhereUniqueInput[]
+    update?: TaskDocumentUpdateWithWhereUniqueWithoutTacheInput | TaskDocumentUpdateWithWhereUniqueWithoutTacheInput[]
+    updateMany?: TaskDocumentUpdateManyWithWhereWithoutTacheInput | TaskDocumentUpdateManyWithWhereWithoutTacheInput[]
+    deleteMany?: TaskDocumentScalarWhereInput | TaskDocumentScalarWhereInput[]
   }
 
   export type TaskCreateNestedOneWithoutNotesInput = {
@@ -28393,6 +31490,48 @@ export namespace Prisma {
     update?: InvoiceLineUpdateWithWhereUniqueWithoutTimeEntriesInput | InvoiceLineUpdateWithWhereUniqueWithoutTimeEntriesInput[]
     updateMany?: InvoiceLineUpdateManyWithWhereWithoutTimeEntriesInput | InvoiceLineUpdateManyWithWhereWithoutTimeEntriesInput[]
     deleteMany?: InvoiceLineScalarWhereInput | InvoiceLineScalarWhereInput[]
+  }
+
+  export type ProjectCreateNestedOneWithoutTaskDocumentsInput = {
+    create?: XOR<ProjectCreateWithoutTaskDocumentsInput, ProjectUncheckedCreateWithoutTaskDocumentsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutTaskDocumentsInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type TaskCreateNestedOneWithoutDocumentsInput = {
+    create?: XOR<TaskCreateWithoutDocumentsInput, TaskUncheckedCreateWithoutDocumentsInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutDocumentsInput
+    connect?: TaskWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutTaskDocumentsInput = {
+    create?: XOR<UserCreateWithoutTaskDocumentsInput, UserUncheckedCreateWithoutTaskDocumentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTaskDocumentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ProjectUpdateOneRequiredWithoutTaskDocumentsNestedInput = {
+    create?: XOR<ProjectCreateWithoutTaskDocumentsInput, ProjectUncheckedCreateWithoutTaskDocumentsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutTaskDocumentsInput
+    upsert?: ProjectUpsertWithoutTaskDocumentsInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutTaskDocumentsInput, ProjectUpdateWithoutTaskDocumentsInput>, ProjectUncheckedUpdateWithoutTaskDocumentsInput>
+  }
+
+  export type TaskUpdateOneRequiredWithoutDocumentsNestedInput = {
+    create?: XOR<TaskCreateWithoutDocumentsInput, TaskUncheckedCreateWithoutDocumentsInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutDocumentsInput
+    upsert?: TaskUpsertWithoutDocumentsInput
+    connect?: TaskWhereUniqueInput
+    update?: XOR<XOR<TaskUpdateToOneWithWhereWithoutDocumentsInput, TaskUpdateWithoutDocumentsInput>, TaskUncheckedUpdateWithoutDocumentsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutTaskDocumentsNestedInput = {
+    create?: XOR<UserCreateWithoutTaskDocumentsInput, UserUncheckedCreateWithoutTaskDocumentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutTaskDocumentsInput
+    upsert?: UserUpsertWithoutTaskDocumentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTaskDocumentsInput, UserUpdateWithoutTaskDocumentsInput>, UserUncheckedUpdateWithoutTaskDocumentsInput>
   }
 
   export type ClientCreateNestedOneWithoutInvoicesInput = {
@@ -29177,6 +32316,7 @@ export namespace Prisma {
     transactions?: TransactionCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
@@ -29198,6 +32338,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -29299,6 +32440,9 @@ export namespace Prisma {
     id?: string
     date: Date | string
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -29316,6 +32460,9 @@ export namespace Prisma {
     projetId: string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -29358,6 +32505,44 @@ export namespace Prisma {
 
   export type TaskNoteCreateManyUserInputEnvelope = {
     data: TaskNoteCreateManyUserInput | TaskNoteCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaskDocumentCreateWithoutUserInput = {
+    id?: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    projet: ProjectCreateNestedOneWithoutTaskDocumentsInput
+    tache: TaskCreateNestedOneWithoutDocumentsInput
+  }
+
+  export type TaskDocumentUncheckedCreateWithoutUserInput = {
+    id?: string
+    projetId: string
+    tacheId: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskDocumentCreateOrConnectWithoutUserInput = {
+    where: TaskDocumentWhereUniqueInput
+    create: XOR<TaskDocumentCreateWithoutUserInput, TaskDocumentUncheckedCreateWithoutUserInput>
+  }
+
+  export type TaskDocumentCreateManyUserInputEnvelope = {
+    data: TaskDocumentCreateManyUserInput | TaskDocumentCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -29464,6 +32649,9 @@ export namespace Prisma {
     projetId?: StringFilter<"TimeEntry"> | string
     tacheId?: StringNullableFilter<"TimeEntry"> | string | null
     dureeHeures?: FloatFilter<"TimeEntry"> | number
+    heureDebut?: DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+    heureFin?: DateTimeNullableFilter<"TimeEntry"> | Date | string | null
+    enCours?: BoolFilter<"TimeEntry"> | boolean
     estFacturable?: BoolFilter<"TimeEntry"> | boolean
     commentaire?: StringNullableFilter<"TimeEntry"> | string | null
     statut?: StringFilter<"TimeEntry"> | string
@@ -29498,6 +32686,40 @@ export namespace Prisma {
     contenu?: StringFilter<"TaskNote"> | string
     createdAt?: DateTimeFilter<"TaskNote"> | Date | string
     updatedAt?: DateTimeFilter<"TaskNote"> | Date | string
+  }
+
+  export type TaskDocumentUpsertWithWhereUniqueWithoutUserInput = {
+    where: TaskDocumentWhereUniqueInput
+    update: XOR<TaskDocumentUpdateWithoutUserInput, TaskDocumentUncheckedUpdateWithoutUserInput>
+    create: XOR<TaskDocumentCreateWithoutUserInput, TaskDocumentUncheckedCreateWithoutUserInput>
+  }
+
+  export type TaskDocumentUpdateWithWhereUniqueWithoutUserInput = {
+    where: TaskDocumentWhereUniqueInput
+    data: XOR<TaskDocumentUpdateWithoutUserInput, TaskDocumentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type TaskDocumentUpdateManyWithWhereWithoutUserInput = {
+    where: TaskDocumentScalarWhereInput
+    data: XOR<TaskDocumentUpdateManyMutationInput, TaskDocumentUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type TaskDocumentScalarWhereInput = {
+    AND?: TaskDocumentScalarWhereInput | TaskDocumentScalarWhereInput[]
+    OR?: TaskDocumentScalarWhereInput[]
+    NOT?: TaskDocumentScalarWhereInput | TaskDocumentScalarWhereInput[]
+    id?: StringFilter<"TaskDocument"> | string
+    projetId?: StringFilter<"TaskDocument"> | string
+    tacheId?: StringFilter<"TaskDocument"> | string
+    userId?: StringFilter<"TaskDocument"> | string
+    dateDocument?: DateTimeFilter<"TaskDocument"> | Date | string
+    nomOriginal?: StringFilter<"TaskDocument"> | string
+    nomStocke?: StringFilter<"TaskDocument"> | string
+    mimeType?: StringFilter<"TaskDocument"> | string
+    tailleOctets?: IntFilter<"TaskDocument"> | number
+    cheminComplet?: StringFilter<"TaskDocument"> | string
+    createdAt?: DateTimeFilter<"TaskDocument"> | Date | string
+    updatedAt?: DateTimeFilter<"TaskDocument"> | Date | string
   }
 
   export type PasswordChangeHistoryUpsertWithWhereUniqueWithoutUserInput = {
@@ -29545,6 +32767,7 @@ export namespace Prisma {
     transactions?: TransactionCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPasswordChangeHistoryInput = {
@@ -29566,6 +32789,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPasswordChangeHistoryInput = {
@@ -29603,6 +32827,7 @@ export namespace Prisma {
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPasswordChangeHistoryInput = {
@@ -29624,6 +32849,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProjectCreateWithoutClientInput = {
@@ -29649,6 +32875,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineCreateNestedManyWithoutProjetInput
     bankHours?: BankHourCreateNestedManyWithoutProjetInput
     contrat?: ContratCreateNestedOneWithoutProjectsInput
@@ -29678,6 +32905,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineUncheckedCreateNestedManyWithoutProjetInput
     bankHours?: BankHourUncheckedCreateNestedManyWithoutProjetInput
   }
@@ -30202,6 +33430,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     timeEntries?: TimeEntryCreateNestedManyWithoutTacheInput
     notes?: TaskNoteCreateNestedManyWithoutTacheInput
+    documents?: TaskDocumentCreateNestedManyWithoutTacheInput
   }
 
   export type TaskUncheckedCreateWithoutProjetInput = {
@@ -30218,6 +33447,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutTacheInput
     notes?: TaskNoteUncheckedCreateNestedManyWithoutTacheInput
+    documents?: TaskDocumentUncheckedCreateNestedManyWithoutTacheInput
   }
 
   export type TaskCreateOrConnectWithoutProjetInput = {
@@ -30234,6 +33464,9 @@ export namespace Prisma {
     id?: string
     date: Date | string
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -30251,6 +33484,9 @@ export namespace Prisma {
     date: Date | string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -30267,6 +33503,44 @@ export namespace Prisma {
 
   export type TimeEntryCreateManyProjetInputEnvelope = {
     data: TimeEntryCreateManyProjetInput | TimeEntryCreateManyProjetInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaskDocumentCreateWithoutProjetInput = {
+    id?: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tache: TaskCreateNestedOneWithoutDocumentsInput
+    user: UserCreateNestedOneWithoutTaskDocumentsInput
+  }
+
+  export type TaskDocumentUncheckedCreateWithoutProjetInput = {
+    id?: string
+    tacheId: string
+    userId: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskDocumentCreateOrConnectWithoutProjetInput = {
+    where: TaskDocumentWhereUniqueInput
+    create: XOR<TaskDocumentCreateWithoutProjetInput, TaskDocumentUncheckedCreateWithoutProjetInput>
+  }
+
+  export type TaskDocumentCreateManyProjetInputEnvelope = {
+    data: TaskDocumentCreateManyProjetInput | TaskDocumentCreateManyProjetInput[]
     skipDuplicates?: boolean
   }
 
@@ -30508,6 +33782,22 @@ export namespace Prisma {
     data: XOR<TimeEntryUpdateManyMutationInput, TimeEntryUncheckedUpdateManyWithoutProjetInput>
   }
 
+  export type TaskDocumentUpsertWithWhereUniqueWithoutProjetInput = {
+    where: TaskDocumentWhereUniqueInput
+    update: XOR<TaskDocumentUpdateWithoutProjetInput, TaskDocumentUncheckedUpdateWithoutProjetInput>
+    create: XOR<TaskDocumentCreateWithoutProjetInput, TaskDocumentUncheckedCreateWithoutProjetInput>
+  }
+
+  export type TaskDocumentUpdateWithWhereUniqueWithoutProjetInput = {
+    where: TaskDocumentWhereUniqueInput
+    data: XOR<TaskDocumentUpdateWithoutProjetInput, TaskDocumentUncheckedUpdateWithoutProjetInput>
+  }
+
+  export type TaskDocumentUpdateManyWithWhereWithoutProjetInput = {
+    where: TaskDocumentScalarWhereInput
+    data: XOR<TaskDocumentUpdateManyMutationInput, TaskDocumentUncheckedUpdateManyWithoutProjetInput>
+  }
+
   export type InvoiceLineUpsertWithWhereUniqueWithoutProjetInput = {
     where: InvoiceLineWhereUniqueInput
     update: XOR<InvoiceLineUpdateWithoutProjetInput, InvoiceLineUncheckedUpdateWithoutProjetInput>
@@ -30623,6 +33913,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     client: ClientCreateNestedOneWithoutProjectsInput
     timeEntries?: TimeEntryCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineCreateNestedManyWithoutProjetInput
     bankHours?: BankHourCreateNestedManyWithoutProjetInput
     contrat?: ContratCreateNestedOneWithoutProjectsInput
@@ -30652,6 +33943,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineUncheckedCreateNestedManyWithoutProjetInput
     bankHours?: BankHourUncheckedCreateNestedManyWithoutProjetInput
   }
@@ -30665,6 +33957,9 @@ export namespace Prisma {
     id?: string
     date: Date | string
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -30682,6 +33977,9 @@ export namespace Prisma {
     date: Date | string
     projetId: string
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -30727,6 +34025,44 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TaskDocumentCreateWithoutTacheInput = {
+    id?: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    projet: ProjectCreateNestedOneWithoutTaskDocumentsInput
+    user: UserCreateNestedOneWithoutTaskDocumentsInput
+  }
+
+  export type TaskDocumentUncheckedCreateWithoutTacheInput = {
+    id?: string
+    projetId: string
+    userId: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskDocumentCreateOrConnectWithoutTacheInput = {
+    where: TaskDocumentWhereUniqueInput
+    create: XOR<TaskDocumentCreateWithoutTacheInput, TaskDocumentUncheckedCreateWithoutTacheInput>
+  }
+
+  export type TaskDocumentCreateManyTacheInputEnvelope = {
+    data: TaskDocumentCreateManyTacheInput | TaskDocumentCreateManyTacheInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProjectUpsertWithoutTasksInput = {
     update: XOR<ProjectUpdateWithoutTasksInput, ProjectUncheckedUpdateWithoutTasksInput>
     create: XOR<ProjectCreateWithoutTasksInput, ProjectUncheckedCreateWithoutTasksInput>
@@ -30761,6 +34097,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneRequiredWithoutProjectsNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUpdateManyWithoutProjetNestedInput
     contrat?: ContratUpdateOneWithoutProjectsNestedInput
@@ -30790,6 +34127,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUncheckedUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUncheckedUpdateManyWithoutProjetNestedInput
   }
@@ -30826,6 +34164,22 @@ export namespace Prisma {
     data: XOR<TaskNoteUpdateManyMutationInput, TaskNoteUncheckedUpdateManyWithoutTacheInput>
   }
 
+  export type TaskDocumentUpsertWithWhereUniqueWithoutTacheInput = {
+    where: TaskDocumentWhereUniqueInput
+    update: XOR<TaskDocumentUpdateWithoutTacheInput, TaskDocumentUncheckedUpdateWithoutTacheInput>
+    create: XOR<TaskDocumentCreateWithoutTacheInput, TaskDocumentUncheckedCreateWithoutTacheInput>
+  }
+
+  export type TaskDocumentUpdateWithWhereUniqueWithoutTacheInput = {
+    where: TaskDocumentWhereUniqueInput
+    data: XOR<TaskDocumentUpdateWithoutTacheInput, TaskDocumentUncheckedUpdateWithoutTacheInput>
+  }
+
+  export type TaskDocumentUpdateManyWithWhereWithoutTacheInput = {
+    where: TaskDocumentScalarWhereInput
+    data: XOR<TaskDocumentUpdateManyMutationInput, TaskDocumentUncheckedUpdateManyWithoutTacheInput>
+  }
+
   export type TaskCreateWithoutNotesInput = {
     id?: string
     titre: string
@@ -30840,6 +34194,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     projet: ProjectCreateNestedOneWithoutTasksInput
     timeEntries?: TimeEntryCreateNestedManyWithoutTacheInput
+    documents?: TaskDocumentCreateNestedManyWithoutTacheInput
   }
 
   export type TaskUncheckedCreateWithoutNotesInput = {
@@ -30856,6 +34211,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutTacheInput
+    documents?: TaskDocumentUncheckedCreateNestedManyWithoutTacheInput
   }
 
   export type TaskCreateOrConnectWithoutNotesInput = {
@@ -30881,6 +34237,7 @@ export namespace Prisma {
     role?: RoleCreateNestedOneWithoutUsersInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
@@ -30902,6 +34259,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -30935,6 +34293,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projet?: ProjectUpdateOneRequiredWithoutTasksNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutTacheNestedInput
+    documents?: TaskDocumentUpdateManyWithoutTacheNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutNotesInput = {
@@ -30951,6 +34310,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutTacheNestedInput
+    documents?: TaskDocumentUncheckedUpdateManyWithoutTacheNestedInput
   }
 
   export type UserUpsertWithoutTaskNotesInput = {
@@ -30982,6 +34342,7 @@ export namespace Prisma {
     role?: RoleUpdateOneWithoutUsersNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
@@ -31003,6 +34364,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -31024,6 +34386,7 @@ export namespace Prisma {
     role?: RoleCreateNestedOneWithoutUsersInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
@@ -31045,6 +34408,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -31076,6 +34440,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     client: ClientCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineCreateNestedManyWithoutProjetInput
     bankHours?: BankHourCreateNestedManyWithoutProjetInput
     contrat?: ContratCreateNestedOneWithoutProjectsInput
@@ -31105,6 +34470,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineUncheckedCreateNestedManyWithoutProjetInput
     bankHours?: BankHourUncheckedCreateNestedManyWithoutProjetInput
   }
@@ -31128,6 +34494,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     projet: ProjectCreateNestedOneWithoutTasksInput
     notes?: TaskNoteCreateNestedManyWithoutTacheInput
+    documents?: TaskDocumentCreateNestedManyWithoutTacheInput
   }
 
   export type TaskUncheckedCreateWithoutTimeEntriesInput = {
@@ -31144,6 +34511,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     notes?: TaskNoteUncheckedCreateNestedManyWithoutTacheInput
+    documents?: TaskDocumentUncheckedCreateNestedManyWithoutTacheInput
   }
 
   export type TaskCreateOrConnectWithoutTimeEntriesInput = {
@@ -31244,6 +34612,7 @@ export namespace Prisma {
     role?: RoleUpdateOneWithoutUsersNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
@@ -31265,6 +34634,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -31302,6 +34672,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUpdateManyWithoutProjetNestedInput
     contrat?: ContratUpdateOneWithoutProjectsNestedInput
@@ -31331,6 +34702,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUncheckedUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUncheckedUpdateManyWithoutProjetNestedInput
   }
@@ -31360,6 +34732,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     projet?: ProjectUpdateOneRequiredWithoutTasksNestedInput
     notes?: TaskNoteUpdateManyWithoutTacheNestedInput
+    documents?: TaskDocumentUpdateManyWithoutTacheNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutTimeEntriesInput = {
@@ -31376,6 +34749,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notes?: TaskNoteUncheckedUpdateManyWithoutTacheNestedInput
+    documents?: TaskDocumentUncheckedUpdateManyWithoutTacheNestedInput
   }
 
   export type InvoiceLineUpsertWithWhereUniqueWithoutTimeEntriesInput = {
@@ -31433,6 +34807,326 @@ export namespace Prisma {
     estActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectCreateWithoutTaskDocumentsInput = {
+    id?: string
+    nom: string
+    description?: string | null
+    dateDebut: Date | string
+    dateFinPrevue?: Date | string | null
+    statut?: string
+    typeFacturation: string
+    tauxHoraire?: number | null
+    montantForfait?: number | null
+    heuresBanqueTotales?: number | null
+    heuresBanqueConsommees?: number
+    budgetHeuresPrevu?: number | null
+    budgetMontantPrevu?: number | null
+    arrondiHeures?: number | null
+    ordreAffichage?: number
+    progression?: number
+    etiquette?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutProjectsInput
+    tasks?: TaskCreateNestedManyWithoutProjetInput
+    timeEntries?: TimeEntryCreateNestedManyWithoutProjetInput
+    invoiceLines?: InvoiceLineCreateNestedManyWithoutProjetInput
+    bankHours?: BankHourCreateNestedManyWithoutProjetInput
+    contrat?: ContratCreateNestedOneWithoutProjectsInput
+  }
+
+  export type ProjectUncheckedCreateWithoutTaskDocumentsInput = {
+    id?: string
+    clientId: string
+    nom: string
+    description?: string | null
+    dateDebut: Date | string
+    dateFinPrevue?: Date | string | null
+    statut?: string
+    typeFacturation: string
+    tauxHoraire?: number | null
+    montantForfait?: number | null
+    heuresBanqueTotales?: number | null
+    heuresBanqueConsommees?: number
+    budgetHeuresPrevu?: number | null
+    budgetMontantPrevu?: number | null
+    arrondiHeures?: number | null
+    ordreAffichage?: number
+    progression?: number
+    etiquette?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    contratId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjetInput
+    timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutProjetInput
+    invoiceLines?: InvoiceLineUncheckedCreateNestedManyWithoutProjetInput
+    bankHours?: BankHourUncheckedCreateNestedManyWithoutProjetInput
+  }
+
+  export type ProjectCreateOrConnectWithoutTaskDocumentsInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutTaskDocumentsInput, ProjectUncheckedCreateWithoutTaskDocumentsInput>
+  }
+
+  export type TaskCreateWithoutDocumentsInput = {
+    id?: string
+    titre: string
+    description?: string | null
+    type: string
+    tacheFacturable?: boolean
+    priorite?: string
+    statut?: string
+    dateDebutPrevue?: Date | string | null
+    dateEcheance?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    projet: ProjectCreateNestedOneWithoutTasksInput
+    timeEntries?: TimeEntryCreateNestedManyWithoutTacheInput
+    notes?: TaskNoteCreateNestedManyWithoutTacheInput
+  }
+
+  export type TaskUncheckedCreateWithoutDocumentsInput = {
+    id?: string
+    projetId: string
+    titre: string
+    description?: string | null
+    type: string
+    tacheFacturable?: boolean
+    priorite?: string
+    statut?: string
+    dateDebutPrevue?: Date | string | null
+    dateEcheance?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutTacheInput
+    notes?: TaskNoteUncheckedCreateNestedManyWithoutTacheInput
+  }
+
+  export type TaskCreateOrConnectWithoutDocumentsInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutDocumentsInput, TaskUncheckedCreateWithoutDocumentsInput>
+  }
+
+  export type UserCreateWithoutTaskDocumentsInput = {
+    id?: string
+    username: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    phoneNumber?: string | null
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    city?: string | null
+    country?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    role?: RoleCreateNestedOneWithoutUsersInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+    timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
+    taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutTaskDocumentsInput = {
+    id?: string
+    username: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    phoneNumber?: string | null
+    dateOfBirth?: Date | string | null
+    address?: string | null
+    city?: string | null
+    country?: string | null
+    isActive?: boolean
+    roleId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
+    taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutTaskDocumentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutTaskDocumentsInput, UserUncheckedCreateWithoutTaskDocumentsInput>
+  }
+
+  export type ProjectUpsertWithoutTaskDocumentsInput = {
+    update: XOR<ProjectUpdateWithoutTaskDocumentsInput, ProjectUncheckedUpdateWithoutTaskDocumentsInput>
+    create: XOR<ProjectCreateWithoutTaskDocumentsInput, ProjectUncheckedCreateWithoutTaskDocumentsInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutTaskDocumentsInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutTaskDocumentsInput, ProjectUncheckedUpdateWithoutTaskDocumentsInput>
+  }
+
+  export type ProjectUpdateWithoutTaskDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nom?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    dateDebut?: DateTimeFieldUpdateOperationsInput | Date | string
+    dateFinPrevue?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: StringFieldUpdateOperationsInput | string
+    typeFacturation?: StringFieldUpdateOperationsInput | string
+    tauxHoraire?: NullableFloatFieldUpdateOperationsInput | number | null
+    montantForfait?: NullableFloatFieldUpdateOperationsInput | number | null
+    heuresBanqueTotales?: NullableFloatFieldUpdateOperationsInput | number | null
+    heuresBanqueConsommees?: FloatFieldUpdateOperationsInput | number
+    budgetHeuresPrevu?: NullableFloatFieldUpdateOperationsInput | number | null
+    budgetMontantPrevu?: NullableFloatFieldUpdateOperationsInput | number | null
+    arrondiHeures?: NullableFloatFieldUpdateOperationsInput | number | null
+    ordreAffichage?: IntFieldUpdateOperationsInput | number
+    progression?: IntFieldUpdateOperationsInput | number
+    etiquette?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutProjectsNestedInput
+    tasks?: TaskUpdateManyWithoutProjetNestedInput
+    timeEntries?: TimeEntryUpdateManyWithoutProjetNestedInput
+    invoiceLines?: InvoiceLineUpdateManyWithoutProjetNestedInput
+    bankHours?: BankHourUpdateManyWithoutProjetNestedInput
+    contrat?: ContratUpdateOneWithoutProjectsNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutTaskDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    nom?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    dateDebut?: DateTimeFieldUpdateOperationsInput | Date | string
+    dateFinPrevue?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: StringFieldUpdateOperationsInput | string
+    typeFacturation?: StringFieldUpdateOperationsInput | string
+    tauxHoraire?: NullableFloatFieldUpdateOperationsInput | number | null
+    montantForfait?: NullableFloatFieldUpdateOperationsInput | number | null
+    heuresBanqueTotales?: NullableFloatFieldUpdateOperationsInput | number | null
+    heuresBanqueConsommees?: FloatFieldUpdateOperationsInput | number
+    budgetHeuresPrevu?: NullableFloatFieldUpdateOperationsInput | number | null
+    budgetMontantPrevu?: NullableFloatFieldUpdateOperationsInput | number | null
+    arrondiHeures?: NullableFloatFieldUpdateOperationsInput | number | null
+    ordreAffichage?: IntFieldUpdateOperationsInput | number
+    progression?: IntFieldUpdateOperationsInput | number
+    etiquette?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    contratId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tasks?: TaskUncheckedUpdateManyWithoutProjetNestedInput
+    timeEntries?: TimeEntryUncheckedUpdateManyWithoutProjetNestedInput
+    invoiceLines?: InvoiceLineUncheckedUpdateManyWithoutProjetNestedInput
+    bankHours?: BankHourUncheckedUpdateManyWithoutProjetNestedInput
+  }
+
+  export type TaskUpsertWithoutDocumentsInput = {
+    update: XOR<TaskUpdateWithoutDocumentsInput, TaskUncheckedUpdateWithoutDocumentsInput>
+    create: XOR<TaskCreateWithoutDocumentsInput, TaskUncheckedCreateWithoutDocumentsInput>
+    where?: TaskWhereInput
+  }
+
+  export type TaskUpdateToOneWithWhereWithoutDocumentsInput = {
+    where?: TaskWhereInput
+    data: XOR<TaskUpdateWithoutDocumentsInput, TaskUncheckedUpdateWithoutDocumentsInput>
+  }
+
+  export type TaskUpdateWithoutDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    titre?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    tacheFacturable?: BoolFieldUpdateOperationsInput | boolean
+    priorite?: StringFieldUpdateOperationsInput | string
+    statut?: StringFieldUpdateOperationsInput | string
+    dateDebutPrevue?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateEcheance?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projet?: ProjectUpdateOneRequiredWithoutTasksNestedInput
+    timeEntries?: TimeEntryUpdateManyWithoutTacheNestedInput
+    notes?: TaskNoteUpdateManyWithoutTacheNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projetId?: StringFieldUpdateOperationsInput | string
+    titre?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    tacheFacturable?: BoolFieldUpdateOperationsInput | boolean
+    priorite?: StringFieldUpdateOperationsInput | string
+    statut?: StringFieldUpdateOperationsInput | string
+    dateDebutPrevue?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateEcheance?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    timeEntries?: TimeEntryUncheckedUpdateManyWithoutTacheNestedInput
+    notes?: TaskNoteUncheckedUpdateManyWithoutTacheNestedInput
+  }
+
+  export type UserUpsertWithoutTaskDocumentsInput = {
+    update: XOR<UserUpdateWithoutTaskDocumentsInput, UserUncheckedUpdateWithoutTaskDocumentsInput>
+    create: XOR<UserCreateWithoutTaskDocumentsInput, UserUncheckedCreateWithoutTaskDocumentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutTaskDocumentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutTaskDocumentsInput, UserUncheckedUpdateWithoutTaskDocumentsInput>
+  }
+
+  export type UserUpdateWithoutTaskDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: RoleUpdateOneWithoutUsersNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+    timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
+    taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutTaskDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
+    taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ClientCreateWithoutInvoicesInput = {
@@ -31690,6 +35384,7 @@ export namespace Prisma {
     client: ClientCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutProjetInput
     bankHours?: BankHourCreateNestedManyWithoutProjetInput
     contrat?: ContratCreateNestedOneWithoutProjectsInput
   }
@@ -31719,6 +35414,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutProjetInput
     bankHours?: BankHourUncheckedCreateNestedManyWithoutProjetInput
   }
 
@@ -31731,6 +35427,9 @@ export namespace Prisma {
     id?: string
     date: Date | string
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -31749,6 +35448,9 @@ export namespace Prisma {
     projetId: string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -31840,6 +35542,7 @@ export namespace Prisma {
     client?: ClientUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUpdateManyWithoutProjetNestedInput
     contrat?: ContratUpdateOneWithoutProjectsNestedInput
   }
@@ -31869,6 +35572,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUncheckedUpdateManyWithoutProjetNestedInput
   }
 
@@ -31906,6 +35610,7 @@ export namespace Prisma {
     role?: RoleCreateNestedOneWithoutUsersInput
     timeEntries?: TimeEntryCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryCreateNestedManyWithoutUserInput
   }
 
@@ -31927,6 +35632,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutUserInput
     taskNotes?: TaskNoteUncheckedCreateNestedManyWithoutUserInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutUserInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -31964,6 +35670,7 @@ export namespace Prisma {
     role?: RoleUpdateOneWithoutUsersNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
@@ -31985,6 +35692,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -32081,6 +35789,7 @@ export namespace Prisma {
     client: ClientCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineCreateNestedManyWithoutProjetInput
     contrat?: ContratCreateNestedOneWithoutProjectsInput
   }
@@ -32110,6 +35819,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineUncheckedCreateNestedManyWithoutProjetInput
   }
 
@@ -32122,6 +35832,9 @@ export namespace Prisma {
     id?: string
     date: Date | string
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -32140,6 +35853,9 @@ export namespace Prisma {
     projetId: string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -32268,6 +35984,7 @@ export namespace Prisma {
     client?: ClientUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUpdateManyWithoutProjetNestedInput
     contrat?: ContratUpdateOneWithoutProjectsNestedInput
   }
@@ -32297,6 +36014,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUncheckedUpdateManyWithoutProjetNestedInput
   }
 
@@ -33178,6 +36896,7 @@ export namespace Prisma {
     client: ClientCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineCreateNestedManyWithoutProjetInput
     bankHours?: BankHourCreateNestedManyWithoutProjetInput
   }
@@ -33206,6 +36925,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutProjetInput
     timeEntries?: TimeEntryUncheckedCreateNestedManyWithoutProjetInput
+    taskDocuments?: TaskDocumentUncheckedCreateNestedManyWithoutProjetInput
     invoiceLines?: InvoiceLineUncheckedCreateNestedManyWithoutProjetInput
     bankHours?: BankHourUncheckedCreateNestedManyWithoutProjetInput
   }
@@ -33432,6 +37152,7 @@ export namespace Prisma {
     transactions?: TransactionUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUpdateManyWithoutUserNestedInput
   }
 
@@ -33453,6 +37174,7 @@ export namespace Prisma {
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutUserNestedInput
     taskNotes?: TaskNoteUncheckedUpdateManyWithoutUserNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutUserNestedInput
     passwordChangeHistory?: PasswordChangeHistoryUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -33487,6 +37209,9 @@ export namespace Prisma {
     projetId: string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -33499,6 +37224,20 @@ export namespace Prisma {
     id?: string
     tacheId: string
     contenu: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskDocumentCreateManyUserInput = {
+    id?: string
+    projetId: string
+    tacheId: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -33537,6 +37276,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -33554,6 +37296,9 @@ export namespace Prisma {
     projetId?: StringFieldUpdateOperationsInput | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -33569,6 +37314,9 @@ export namespace Prisma {
     projetId?: StringFieldUpdateOperationsInput | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -33597,6 +37345,48 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tacheId?: StringFieldUpdateOperationsInput | string
     contenu?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projet?: ProjectUpdateOneRequiredWithoutTaskDocumentsNestedInput
+    tache?: TaskUpdateOneRequiredWithoutDocumentsNestedInput
+  }
+
+  export type TaskDocumentUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projetId?: StringFieldUpdateOperationsInput | string
+    tacheId?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projetId?: StringFieldUpdateOperationsInput | string
+    tacheId?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -33739,6 +37529,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUpdateManyWithoutProjetNestedInput
     contrat?: ContratUpdateOneWithoutProjectsNestedInput
@@ -33768,6 +37559,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUncheckedUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUncheckedUpdateManyWithoutProjetNestedInput
   }
@@ -34049,10 +37841,27 @@ export namespace Prisma {
     date: Date | string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
     bankHourId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TaskDocumentCreateManyProjetInput = {
+    id?: string
+    tacheId: string
+    userId: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -34096,6 +37905,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     timeEntries?: TimeEntryUpdateManyWithoutTacheNestedInput
     notes?: TaskNoteUpdateManyWithoutTacheNestedInput
+    documents?: TaskDocumentUpdateManyWithoutTacheNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutProjetInput = {
@@ -34112,6 +37922,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutTacheNestedInput
     notes?: TaskNoteUncheckedUpdateManyWithoutTacheNestedInput
+    documents?: TaskDocumentUncheckedUpdateManyWithoutTacheNestedInput
   }
 
   export type TaskUncheckedUpdateManyWithoutProjetInput = {
@@ -34132,6 +37943,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34149,6 +37963,9 @@ export namespace Prisma {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34164,10 +37981,55 @@ export namespace Prisma {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
     bankHourId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentUpdateWithoutProjetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tache?: TaskUpdateOneRequiredWithoutDocumentsNestedInput
+    user?: UserUpdateOneRequiredWithoutTaskDocumentsNestedInput
+  }
+
+  export type TaskDocumentUncheckedUpdateWithoutProjetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tacheId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentUncheckedUpdateManyWithoutProjetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tacheId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -34257,6 +38119,9 @@ export namespace Prisma {
     date: Date | string
     projetId: string
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -34273,10 +38138,27 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type TaskDocumentCreateManyTacheInput = {
+    id?: string
+    projetId: string
+    userId: string
+    dateDocument: Date | string
+    nomOriginal: string
+    nomStocke: string
+    mimeType: string
+    tailleOctets: number
+    cheminComplet: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type TimeEntryUpdateWithoutTacheInput = {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34294,6 +38176,9 @@ export namespace Prisma {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     projetId?: StringFieldUpdateOperationsInput | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34309,6 +38194,9 @@ export namespace Prisma {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     projetId?: StringFieldUpdateOperationsInput | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34337,6 +38225,48 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
     contenu?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentUpdateWithoutTacheInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projet?: ProjectUpdateOneRequiredWithoutTaskDocumentsNestedInput
+    user?: UserUpdateOneRequiredWithoutTaskDocumentsNestedInput
+  }
+
+  export type TaskDocumentUncheckedUpdateWithoutTacheInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projetId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaskDocumentUncheckedUpdateManyWithoutTacheInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projetId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    dateDocument?: DateTimeFieldUpdateOperationsInput | Date | string
+    nomOriginal?: StringFieldUpdateOperationsInput | string
+    nomStocke?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    tailleOctets?: IntFieldUpdateOperationsInput | number
+    cheminComplet?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -34427,6 +38357,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34445,6 +38378,9 @@ export namespace Prisma {
     projetId?: StringFieldUpdateOperationsInput | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34460,6 +38396,9 @@ export namespace Prisma {
     projetId?: StringFieldUpdateOperationsInput | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34475,6 +38414,9 @@ export namespace Prisma {
     projetId: string
     tacheId?: string | null
     dureeHeures: number
+    heureDebut?: Date | string | null
+    heureFin?: Date | string | null
+    enCours?: boolean
     estFacturable?: boolean
     commentaire?: string | null
     statut?: string
@@ -34486,6 +38428,9 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34504,6 +38449,9 @@ export namespace Prisma {
     projetId?: StringFieldUpdateOperationsInput | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34519,6 +38467,9 @@ export namespace Prisma {
     projetId?: StringFieldUpdateOperationsInput | string
     tacheId?: NullableStringFieldUpdateOperationsInput | string | null
     dureeHeures?: FloatFieldUpdateOperationsInput | number
+    heureDebut?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    heureFin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    enCours?: BoolFieldUpdateOperationsInput | boolean
     estFacturable?: BoolFieldUpdateOperationsInput | boolean
     commentaire?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: StringFieldUpdateOperationsInput | string
@@ -34822,6 +38773,7 @@ export namespace Prisma {
     client?: ClientUpdateOneRequiredWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUpdateManyWithoutProjetNestedInput
   }
@@ -34850,6 +38802,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutProjetNestedInput
     timeEntries?: TimeEntryUncheckedUpdateManyWithoutProjetNestedInput
+    taskDocuments?: TaskDocumentUncheckedUpdateManyWithoutProjetNestedInput
     invoiceLines?: InvoiceLineUncheckedUpdateManyWithoutProjetNestedInput
     bankHours?: BankHourUncheckedUpdateManyWithoutProjetNestedInput
   }

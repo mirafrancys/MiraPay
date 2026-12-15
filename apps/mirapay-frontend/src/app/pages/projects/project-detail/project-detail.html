@@ -43,6 +43,7 @@
                   <th>{{ ts.translate('PROJECTS.DETAILS.TABLE.PRIORITY') }}</th>
                   <th>{{ ts.translate('PROJECTS.DETAILS.TABLE.STATUS') }}</th>
                   <th>{{ ts.translate('PROJECTS.DETAILS.TABLE.BILLABLE') }}</th>
+                  <th>{{ ts.translate('TASKS.WORK_TRACKING') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -53,6 +54,7 @@
                     <td><span class="badge" [ngClass]="getPriorityClass(task.priorite)">{{ task.priorite }}</span></td>
                     <td><span class="badge" [ngClass]="getStatusClass(task.statut)">{{ task.statut }}</span></td>
                     <td><span class="badge" [class.badge-success]="task.tacheFacturable" [class.badge-secondary]="!task.tacheFacturable">{{ task.tacheFacturable ? ts.translate('PROJECTS.DETAILS.YES') : ts.translate('PROJECTS.DETAILS.NO') }}</span></td>
+                    <td><button type="button" class="btn-secondary btn-sm" (click)="selectTaskForWork(task)">{{ ts.translate('TASKS.WORK_TRACKING') }}</button></td>
                   </tr>
                 }
               </tbody>
@@ -63,6 +65,130 @@
         }
       </div>
     </div>
+
+    <!-- Configuration du stockage des documents -->
+    <div class="card storage-config-card" style="margin-top: 1.5rem;">
+      <h3>{{ ts.translate('SETTINGS.STORAGE_TITLE') }}</h3>
+      <div class="storage-row">
+        <label for="storagePathInput">{{ ts.translate('SETTINGS.STORAGE_PATH') }}</label>
+        <input
+          id="storagePathInput"
+          type="text"
+          [ngModel]="storagePath()"
+          (ngModelChange)="storagePath.set($event)"
+          class="form-control"
+        />
+        <button type="button" class="btn-primary" (click)="saveStorageConfig()">
+          {{ ts.translate('SETTINGS.STORAGE_SAVE') }}
+        </button>
+      </div>
+      @if (storageStatusMessage()) {
+        <p class="work-success">{{ storageStatusMessage() }}</p>
+      }
+    </div>
+
+    <!-- Panneau Suivi de la tâche sélectionnée -->
+    @if (selectedTask(); as task) {
+      <div class="card task-work-panel" style="margin-top: 1.5rem;">
+        <div class="work-panel-header">
+          <h2>{{ ts.translate('TASKS.WORK_TRACKING') }} — {{ task.titre }}</h2>
+          @if (activePunch(); as punch) {
+            <div class="punch-active-bar">
+              <span>{{ ts.translate('TASKS.PUNCH_ACTIVE') }} {{ punch.heureDebut | date:'shortTime' }}</span>
+              <button type="button" class="btn-danger" (click)="stopPunch()">{{ ts.translate('TASKS.PUNCH_OUT') }}</button>
+            </div>
+          } @else {
+            <button type="button" class="btn-primary" (click)="startPunch()">{{ ts.translate('TASKS.PUNCH_IN') }}</button>
+          }
+        </div>
+
+        @if (workError()) {
+          <div class="work-error">{{ workError() }}</div>
+        }
+
+        <div class="work-sections-grid">
+          <!-- Documents -->
+          <div class="work-section">
+            <h3>{{ ts.translate('TASKS.DOCS_TITLE') }}</h3>
+            <div class="doc-upload-form">
+              <input id="docDate" type="date" [(ngModel)]="documentDate" />
+              <input id="docFile" type="file" (change)="onFileSelected($event)" />
+              <button type="button" class="btn-primary" [disabled]="!selectedFile" (click)="uploadDocument()">
+                {{ ts.translate('TASKS.DOCS_UPLOAD') }}
+              </button>
+            </div>
+            @if (taskDocuments().length > 0) {
+              <ul class="work-list">
+                @for (doc of taskDocuments(); track doc.id) {
+                  <li class="work-list-item">
+                    <div>
+                      <strong>{{ doc.nomOriginal }}</strong>
+                      <small> — {{ doc.projet?.nom || project()?.nom }} · {{ doc.dateDocument | date:'shortDate' }}</small>
+                    </div>
+                    <div class="doc-actions">
+                      <a [href]="taskDocumentsGateway.getDownloadUrl(doc.id)" target="_blank" class="btn-secondary btn-sm">{{ ts.translate('TASKS.DOCS_DOWNLOAD') }}</a>
+                      <button type="button" class="btn-danger btn-sm" (click)="deleteDocument(doc.id)">{{ ts.translate('TASKS.DOCS_DELETE') }}</button>
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="empty-state">{{ ts.translate('TASKS.DOCS_EMPTY') }}</p>
+            }
+          </div>
+
+          <!-- Saisie par plage horaire -->
+          <div class="work-section">
+            <h3>{{ ts.translate('TASKS.TIME_RANGE_TITLE') }}</h3>
+            <div class="time-range-form">
+              <label for="rangeStart">{{ ts.translate('TASKS.START_TIME') }}</label>
+              <input id="rangeStart" type="datetime-local" [(ngModel)]="rangeStart" />
+              <label for="rangeEnd">{{ ts.translate('TASKS.END_TIME') }}</label>
+              <input id="rangeEnd" type="datetime-local" [(ngModel)]="rangeEnd" />
+              <input id="rangeComment" type="text" [(ngModel)]="rangeComment" placeholder="Commentaire..." />
+              <button type="button" class="btn-primary" [disabled]="!rangeStart || !rangeEnd" (click)="addTimeRange()">
+                {{ ts.translate('TASKS.ADD_TIME') }}
+              </button>
+            </div>
+            @if (taskTimeEntries().length > 0) {
+              <ul class="work-list">
+                @for (te of taskTimeEntries(); track te.id) {
+                  <li class="work-list-item">
+                    <span>{{ te.date | date:'shortDate' }} — {{ te.dureeHeures }} h {{ te.enCours ? '(En cours)' : '' }}</span>
+                    @if (te.commentaire) {
+                      <small>{{ te.commentaire }}</small>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+
+          <!-- Notes de suivi -->
+          <div class="work-section">
+            <h3>{{ ts.translate('TASKS.NOTES_TITLE') }}</h3>
+            <div class="note-form">
+              <textarea id="taskNoteInput" rows="2" [(ngModel)]="newNoteContent" [placeholder]="ts.translate('TASKS.NOTES_PLACEHOLDER')"></textarea>
+              <button type="button" class="btn-primary" [disabled]="!newNoteContent.trim()" (click)="addTaskNote()">
+                {{ ts.translate('TASKS.NOTES_ADD') }}
+              </button>
+            </div>
+            @if (taskNotes().length > 0) {
+              <ul class="work-list">
+                @for (note of taskNotes(); track note.id) {
+                  <li class="work-list-item">
+                    <p>{{ note.contenu }}</p>
+                    <small>{{ note.user?.firstName }} {{ note.user?.lastName }} · {{ note.createdAt | date:'short' }}</small>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="empty-state">{{ ts.translate('TASKS.NOTES_EMPTY') }}</p>
+            }
+          </div>
+        </div>
+      </div>
+    }
   </div>
 }
 

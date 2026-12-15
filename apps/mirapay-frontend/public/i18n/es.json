@@ -306,5 +306,32 @@
       "STATUS": "Estado"
     },
     "EMPTY_STATE": "No se encontraron contratos."
+  },
+  "TASKS": {
+    "WORK_TRACKING": "Seguimiento de la tarea",
+    "DOCS_TITLE": "Documentos de la tarea",
+    "DOCS_DATE": "Fecha del documento",
+    "DOCS_FILE": "Archivo",
+    "DOCS_UPLOAD": "Adjuntar documento",
+    "DOCS_DOWNLOAD": "Descargar",
+    "DOCS_DELETE": "Eliminar",
+    "DOCS_EMPTY": "No hay documentos adjuntos a esta tarea.",
+    "PUNCH_IN": "Punch In",
+    "PUNCH_OUT": "Punch Out",
+    "PUNCH_ACTIVE": "Punch activo desde",
+    "TIME_RANGE_TITLE": "Registro por rango horario",
+    "START_TIME": "Inicio",
+    "END_TIME": "Fin",
+    "ADD_TIME": "Guardar tiempo",
+    "NOTES_TITLE": "Notas de seguimiento",
+    "NOTES_PLACEHOLDER": "Agregar una nota de seguimiento...",
+    "NOTES_ADD": "Agregar nota",
+    "NOTES_EMPTY": "Sin notas de seguimiento."
+  },
+  "SETTINGS": {
+    "STORAGE_TITLE": "Almacenamiento de documentos",
+    "STORAGE_PATH": "Directorio de almacenamiento del servidor",
+    "STORAGE_SAVE": "Guardar ubicación",
+    "STORAGE_SAVED": "Ubicación de almacenamiento actualizada."
   }
 }

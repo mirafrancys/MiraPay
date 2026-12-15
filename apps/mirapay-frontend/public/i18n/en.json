@@ -306,5 +306,32 @@
       "STATUS": "Status"
     },
     "EMPTY_STATE": "No contracts found."
+  },
+  "TASKS": {
+    "WORK_TRACKING": "Task Work Tracking",
+    "DOCS_TITLE": "Task Documents",
+    "DOCS_DATE": "Document Date",
+    "DOCS_FILE": "File",
+    "DOCS_UPLOAD": "Attach Document",
+    "DOCS_DOWNLOAD": "Download",
+    "DOCS_DELETE": "Delete",
+    "DOCS_EMPTY": "No documents attached to this task.",
+    "PUNCH_IN": "Punch In",
+    "PUNCH_OUT": "Punch Out",
+    "PUNCH_ACTIVE": "Active punch since",
+    "TIME_RANGE_TITLE": "Time Range Entry",
+    "START_TIME": "Start",
+    "END_TIME": "End",
+    "ADD_TIME": "Save Time",
+    "NOTES_TITLE": "Follow-up Notes",
+    "NOTES_PLACEHOLDER": "Add a follow-up note...",
+    "NOTES_ADD": "Add Note",
+    "NOTES_EMPTY": "No follow-up notes yet."
+  },
+  "SETTINGS": {
+    "STORAGE_TITLE": "Document Storage",
+    "STORAGE_PATH": "Server storage directory",
+    "STORAGE_SAVE": "Save Location",
+    "STORAGE_SAVED": "Storage location updated."
   }
 }

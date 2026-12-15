@@ -42,6 +42,7 @@ model User {
   transactions          Transaction[]
   timeEntries           TimeEntry[]
   taskNotes             TaskNote[]
+  taskDocuments         TaskDocument[]
   passwordChangeHistory PasswordChangeHistory[]
 }
 
@@ -117,12 +118,13 @@ model Project {
   etiquette      String?
   metadata       Json?
 
-  tasks        Task[]
-  timeEntries  TimeEntry[]
-  invoiceLines InvoiceLine[]
-  bankHours    BankHour[]
-  contratId    String?
-  contrat      Contrat?      @relation(fields: [contratId], references: [id])
+  tasks         Task[]
+  timeEntries   TimeEntry[]
+  taskDocuments TaskDocument[]
+  invoiceLines  InvoiceLine[]
+  bankHours     BankHour[]
+  contratId     String?
+  contrat       Contrat?       @relation(fields: [contratId], references: [id])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -143,6 +145,7 @@ model Task {
 
   timeEntries TimeEntry[]
   notes       TaskNote[]
+  documents   TaskDocument[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -160,18 +163,21 @@ model TaskNote {
 }
 
 model TimeEntry {
-  id            String   @id @default(uuid())
+  id            String    @id @default(uuid())
   userId        String
-  user          User     @relation(fields: [userId], references: [id])
+  user          User      @relation(fields: [userId], references: [id])
   date          DateTime
   projetId      String
-  projet        Project  @relation(fields: [projetId], references: [id])
+  projet        Project   @relation(fields: [projetId], references: [id])
   tacheId       String?
-  tache         Task?    @relation(fields: [tacheId], references: [id])
+  tache         Task?     @relation(fields: [tacheId], references: [id])
   dureeHeures   Float
-  estFacturable Boolean  @default(true)
-  commentaire   String?  @db.Text
-  statut        String   @default("brouillon") // brouillon | approuve | facture
+  heureDebut    DateTime?
+  heureFin      DateTime?
+  enCours       Boolean   @default(false)
+  estFacturable Boolean   @default(true)
+  commentaire   String?   @db.Text
+  statut        String    @default("brouillon") // brouillon | approuve | facture
 
   invoiceLines InvoiceLine[] @relation("InvoiceLineTimeEntries")
   bankHourId   String?
@@ -179,6 +185,34 @@ model TimeEntry {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model TaskDocument {
+  id            String   @id @default(uuid())
+  projetId      String
+  projet        Project  @relation(fields: [projetId], references: [id])
+  tacheId       String
+  tache         Task     @relation(fields: [tacheId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+  dateDocument  DateTime
+  nomOriginal   String
+  nomStocke     String
+  mimeType      String
+  tailleOctets  Int
+  cheminComplet String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([projetId])
+  @@index([tacheId])
+  @@index([dateDocument])
 }
 
 model Invoice {

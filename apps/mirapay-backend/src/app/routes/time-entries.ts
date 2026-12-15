@@ -6,6 +6,11 @@ const router = Router();
 // Get all/filtered
 router.get('/', timeEntriesController.getAll);
 
+// Punch In / Out
+router.get('/active', timeEntriesController.getActive);
+router.post('/punch-in', timeEntriesController.punchIn);
+router.post('/:id/punch-out', timeEntriesController.punchOut);
+
 // Create entry
 router.post('/', timeEntriesController.create);
 

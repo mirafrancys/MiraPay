@@ -42,6 +42,7 @@ model User {
   transactions          Transaction[]
   timeEntries           TimeEntry[]
   taskNotes             TaskNote[]
+  taskDocuments         TaskDocument[]
   passwordChangeHistory PasswordChangeHistory[]
 }
 
@@ -119,6 +120,7 @@ model Project {
 
   tasks                Task[]
   timeEntries          TimeEntry[]
+  taskDocuments        TaskDocument[]
   invoiceLines         InvoiceLine[]
   bankHours            BankHour[]
   contratId            String?
@@ -143,6 +145,7 @@ model Task {
 
   timeEntries          TimeEntry[]
   notes                TaskNote[]
+  documents            TaskDocument[]
 
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
@@ -169,6 +172,9 @@ model TimeEntry {
   tacheId              String?
   tache                 Task?    @relation(fields: [tacheId], references: [id])
   dureeHeures          Float
+  heureDebut            DateTime?
+  heureFin              DateTime?
+  enCours               Boolean  @default(false)
   estFacturable        Boolean  @default(true)
   commentaire           String?  @db.Text
   statut                String   @default("brouillon") // brouillon | approuve | facture
@@ -179,6 +185,34 @@ model TimeEntry {
 
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
+}
+
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model TaskDocument {
+  id            String   @id @default(uuid())
+  projetId      String
+  projet        Project  @relation(fields: [projetId], references: [id])
+  tacheId       String
+  tache         Task     @relation(fields: [tacheId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+  dateDocument  DateTime
+  nomOriginal   String
+  nomStocke     String
+  mimeType      String
+  tailleOctets  Int
+  cheminComplet String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([projetId])
+  @@index([tacheId])
+  @@index([dateDocument])
 }
 
 model Invoice {

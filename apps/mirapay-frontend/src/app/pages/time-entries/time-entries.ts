@@ -41,7 +41,9 @@ export class TimeEntriesComponent implements OnInit {
       projetId: ['', Validators.required],
       tacheId: [''],
       date: [new Date().toISOString().substring(0, 10), Validators.required],
-      dureeHeures: [null, [Validators.required, Validators.min(0.25)]],
+      heureDebut: [''],
+      heureFin: [''],
+      dureeHeures: [null, [Validators.min(0.01)]],
       estFacturable: [true],
       commentaire: ['']
     });
@@ -106,6 +108,17 @@ export class TimeEntriesComponent implements OnInit {
 
       // Formater la date pour Prisma
       payload.date = new Date(payload.date);
+      if (payload.heureDebut && payload.heureFin) {
+        payload.heureDebut = new Date(payload.heureDebut).toISOString();
+        payload.heureFin = new Date(payload.heureFin).toISOString();
+        payload.dureeHeures = payload.dureeHeures || 0;
+      } else {
+        delete payload.heureDebut;
+        delete payload.heureFin;
+        if (!payload.dureeHeures) {
+          throw new Error('Veuillez saisir une durée ou une plage début/fin.');
+        }
+      }
 
       await firstValueFrom(this.timeGateway.create(payload));
       this.closeModal();
